@@ -18,6 +18,7 @@ css/style.css       Styles communs à toutes les pages
 
 js/data.js          TON CONTENU : projets, profil, compétences, liens (le fichier à modifier)
 js/core.js          Commun à toutes les pages : HUD, sons, raccourcis clavier
+js/music.js         Musique de fond originale (harpe et orchestre), jouée en direct par le navigateur
 js/hand.js          Main 3D procédurale (modèle de démo du projet « Main, étude »)
 js/three-kit.js     Outils 3D partagés : lumières, modèles de démo, vignettes 3D
 js/menu.js          Écran titre + menu + présentation du personnage (index.html)

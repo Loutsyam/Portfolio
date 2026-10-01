@@ -36,12 +36,18 @@ function toast(msg){
   clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('toast--visible'), 2400);
 }
 
-/* ---- Sons d'interface (désactivés par défaut) ---- */
-let soundOn = store.get('lsp-sound', false), actx = null;
+/* ---- Sons d'interface et musique (activés par défaut) ---- */
+let soundOn = store.get('lsp-sound', true), actx = null;
+// Contexte audio partagé par les bips et la musique (créé au premier besoin)
+function audio(){
+  try{ actx = actx || new (window.AudioContext || window.webkitAudioContext)(); }catch(e){}
+  return actx;
+}
 function blip(type = 'move'){
   if(!soundOn) return;
   try{
-    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    // Son encore bloqué par le navigateur : on n'empile pas des bips qui partiraient tous d'un coup
+    if(!audio() || actx.state !== 'running') return;
     const o = actx.createOscillator(), g = actx.createGain(), t = actx.currentTime;
     const f = { move:660, ok:880, back:440 }[type] || 660;
     o.type = 'triangle'; o.frequency.setValueAtTime(f, t);
@@ -54,8 +60,10 @@ function blip(type = 'move'){
 const soundBtn = $('soundBtn');
 soundBtn.setAttribute('aria-pressed', String(soundOn));
 soundBtn.onclick = () => {
-  soundOn = !soundOn; store.set('lsp-sound', soundOn);
+  // Son actif mais encore bloqué par le navigateur : ce premier clic le lance au lieu de le couper
+  if(!(soundOn && typeof music !== 'undefined' && music.blocked)){ soundOn = !soundOn; store.set('lsp-sound', soundOn); }
   soundBtn.setAttribute('aria-pressed', String(soundOn));
+  if(typeof music !== 'undefined') music.set(soundOn);
   blip('ok'); toast(soundOn ? 'Son activé' : 'Son coupé');
 };
 
