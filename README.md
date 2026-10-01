@@ -27,6 +27,7 @@ js/inspect.js       Fenêtre d'inspection d'un projet (3D, images, vidéo)
 js/profil.js, competences.js, cinematique.js, influences.js, contact.js
 
 admin/              Espace admin local (à ne pas mettre en ligne)
+admin/manuel/       Manuel complet du site : chaque outil, pourquoi lui, comment tout refaire
 
 assets/logo.svg     Ton logo (maki sur la spirale)
 assets/arche.svg    Ton arche (version d'origine ; une copie est intégrée dans index.html pour animer les étoiles)
