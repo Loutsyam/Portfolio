@@ -1,7 +1,10 @@
 /* =====================================================================
-   OUTILS 3D PARTAGÉS (nécessite three.js et hand.js)
+   OUTILS 3D PARTAGÉS (nécessite three.js ; hand.js pour la démo de la main)
    Éclairage, modèles de démonstration, vignettes 3D, visuels d'attente.
    ===================================================================== */
+
+// Couleurs exprimées comme dans le CSS (sRGB) : three.js les convertit lui-même
+if(window.THREE && THREE.ColorManagement) THREE.ColorManagement.legacyMode = false;
 
 const GL_OK = (() => {
   try{ const c = document.createElement('canvas'); return !!(window.THREE && (c.getContext('webgl2') || c.getContext('webgl'))); }

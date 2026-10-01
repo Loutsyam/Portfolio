@@ -12,7 +12,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 </head>
-<body data-screen="quetes">
+<body data-screen="projets">
 <!-- Fenêtre d'inspection d'un projet -->
 <dialog class="inspect" id="pm" aria-labelledby="pmTitle">
   <div class="inspect__top"><span class="crumb" id="pmCrumb"></span><button class="btn" id="pmClose">Fermer <kbd>Échap</kbd></button></div>
@@ -62,16 +62,16 @@
   <section class="screen">
     <div class="screen__inner">
       <div class="screen__head"><h1 class="screen__title" tabindex="-1">Projets<small class="screen__subtitle">Tous mes projets, des plus récents aux plus anciens</small></h1></div>
-      <div class="quest-bar">
-        <div class="tabs" id="qTabs" role="group" aria-label="Filtrer par discipline"><span class="tabs__hint"><kbd>Q</kbd></span></div>
+      <div class="project-bar">
+        <div class="tabs" id="projectTabs" role="group" aria-label="Filtrer par discipline"><span class="tabs__hint"><kbd>Q</kbd></span></div>
         <div class="tabs" role="group" aria-label="Affichage">
           <button class="btn" id="vInv" aria-pressed="true">Inventaire</button>
           <button class="btn" id="vLog" aria-pressed="false">Journal</button>
         </div>
       </div>
-      <div class="inventory" id="qInv"></div>
-      <div class="quest-log" id="qLog" hidden></div>
-      <p class="quest-empty" id="qEmpty" hidden>Aucun projet dans cette discipline pour l’instant.</p>
+      <div class="inventory" id="projectGrid"></div>
+      <div class="project-log" id="projectLog" hidden></div>
+      <p class="project-empty" id="projectEmpty" hidden>Aucun projet dans cette discipline pour l’instant.</p>
     </div>
   </section>
 </main>
@@ -89,6 +89,6 @@
 <script src="js/core.js"></script>
 <script src="js/three-kit.js"></script>
 <script src="js/inspect.js"></script>
-<script src="js/quetes.js"></script>
+<script src="js/projets.js"></script>
 </body>
 </html>

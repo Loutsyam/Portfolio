@@ -155,7 +155,10 @@
   <section class="screen menu" aria-label="Menu principal">
     <svg class="menu__sparkles" viewBox="0 0 1440 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M120 81 L122.25 87.75 L129 90 L122.25 92.25 L120 99 L117.75 92.25 L111 90 L117.75 87.75 Z"></path><path d="M310 184 L311.5 188.5 L316 190 L311.5 191.5 L310 196 L308.5 191.5 L304 190 L308.5 188.5 Z"></path><path d="M520 63 L521.75 68.25 L527 70 L521.75 71.75 L520 77 L518.25 71.75 L513 70 L518.25 68.25 Z"></path><path d="M700 145 L701.25 148.75 L705 150 L701.25 151.25 L700 155 L698.75 151.25 L695 150 L698.75 148.75 Z"></path><path d="M930 52 L932.0 58.0 L938 60 L932.0 62.0 L930 68 L928.0 62.0 L922 60 L928.0 58.0 Z"></path><path d="M1110 164 L1111.5 168.5 L1116 170 L1111.5 171.5 L1110 176 L1108.5 171.5 L1104 170 L1108.5 168.5 Z"></path><path d="M1300 86 L1302.25 92.75 L1309 95 L1302.25 97.25 L1300 104 L1297.75 97.25 L1291 95 L1297.75 92.75 Z"></path><path d="M1380 255 L1381.25 258.75 L1385 260 L1381.25 261.25 L1380 265 L1378.75 261.25 L1375 260 L1378.75 258.75 Z"></path><path d="M60 294 L61.5 298.5 L66 300 L61.5 301.5 L60 306 L58.5 301.5 L54 300 L58.5 298.5 Z"></path><path d="M860 275 L861.25 278.75 L865 280 L861.25 281.25 L860 285 L858.75 281.25 L855 280 L858.75 278.75 Z"></path><path d="M1220 324 L1221.5 328.5 L1226 330 L1221.5 331.5 L1220 336 L1218.5 331.5 L1214 330 L1218.5 328.5 Z"></path><path d="M420 325 L421.25 328.75 L425 330 L421.25 331.25 L420 335 L418.75 331.25 L415 330 L418.75 328.75 Z"></path></svg>
     <svg class="menu__hills" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120 L90 82 L170 110 L262 58 L360 100 L452 70 L560 114 L662 74 L760 104 L882 52 L990 94 L1100 68 L1210 110 L1322 78 L1440 104 L1440 220 L0 220 Z" fill="#6B3FA0"></path><path d="M0 172 L120 142 L240 166 L380 130 L520 160 L680 138 L820 168 L980 140 L1120 166 L1280 142 L1440 160 L1440 220 L0 220 Z" fill="#2A1230"></path></svg>
-    <canvas class="menu__hand" id="handCanvas" aria-hidden="true"></canvas>
+    <div class="menu__stage" id="avatarStage">
+      <canvas class="menu__avatar" id="avatarCanvas" aria-label="Autoportrait 3D : glisse pour le faire tourner" role="img"></canvas>
+      <div class="menu__hero"><span class="menu__hero-name" id="plateName"></span><span class="menu__hero-meta"><b class="menu__hero-count" id="plateCount"></b> projets · <span id="plateClass"></span></span><span class="menu__hero-note" id="plateNote">Autoportrait 3D à venir</span></div>
+    </div>
     <img class="menu__logo" src="assets/logo.svg" alt="">
     <div class="menu__content">
       <p class="menu__kicker">Portfolio 2026</p>
@@ -164,7 +167,7 @@
       <ul class="menu__list" id="mlist" role="menu" aria-label="Menu principal"></ul>
       <a class="menu__legal" href="mentions-legales.html">Mentions légales</a>
     </div>
-    <p class="menu__footer">Ma main te montre le chemin</p>
+    <p class="menu__footer">Glisse sur le personnage pour le faire tourner</p>
   </section>
 </main>
 
@@ -176,7 +179,6 @@
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/loaders/GLTFLoader.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/environments/RoomEnvironment.js"></script>
-<script src="js/hand.js"></script>
 <script src="js/data.js"></script>
 <script src="js/core.js"></script>
 <script src="js/three-kit.js"></script>

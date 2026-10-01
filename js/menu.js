@@ -1,6 +1,6 @@
 /* =====================================================================
    PAGE D'ACCUEIL : écran titre (l'arche) + menu principal
-   La main 3D sert de curseur et pointe l'option sélectionnée.
+   Le personnage (autoportrait 3D) se présente à droite du menu.
    ===================================================================== */
 
 /* ---- Écran titre : on passe l'arche, une fois par visite ---- */
@@ -45,7 +45,7 @@ MENU.forEach((m, i) => {
   a.innerHTML = `${MARK}<span class="menu__label">${m.lb}</span><span class="menu__desc">${m.ds}</span>`;
   a.onmouseenter = () => select(i);
   a.onfocus = () => select(i, false);
-  a.onclick = e => {                       // petit coup de doigt avant de changer de page
+  a.onclick = e => {                       // le personnage saute avant de changer de page
     e.preventDefault(); blip('ok'); poke();
     setTimeout(() => location.href = m.href, reduce ? 0 : 220);
   };
@@ -66,50 +66,52 @@ addEventListener('keydown', e => {
 });
 if(!document.getElementById('intro')) items[0].focus({ preventScroll:true });
 
-/* ---- La main 3D qui pointe l'option choisie ---- */
-if(GL_OK)(function(){
-  const canvas = $('handCanvas');
+/* ---- Présentation du personnage, façon écran d'accueil de jeu ----
+   Le modèle vient de PROFIL.avatar (.glb), cadré en plan rapproché.
+   Sans modèle, une silhouette l'attend. */
+$('plateName').textContent = PROFIL.pseudo;
+$('plateClass').textContent = PROFIL.classe;
+$('plateCount').textContent = PROJETS.length;
+$('plateNote').hidden = !!PROFIL.avatar;
+if(!GL_OK) $('avatarStage').hidden = true;
+else (function(){
+  const canvas = $('avatarCanvas');
   const R = new THREE.WebGLRenderer({ canvas, antialias:true, alpha:true });
   R.setPixelRatio(Math.min(devicePixelRatio, 2)); R.outputEncoding = THREE.sRGBEncoding; R.toneMapping = THREE.ACESFilmicToneMapping;
   const S = new THREE.Scene(); S.environment = envFor(R); addLights(S);
-  const cam = new THREE.PerspectiveCamera(30, 1, .1, 60); cam.position.set(0, 0, 7);
+  // Plan rapproché : la tête en haut du cadre, le corps coupé vers la taille
+  const cam = new THREE.PerspectiveCamera(28, 1, .1, 60); cam.position.set(0, 2.1, 5.8); cam.lookAt(0, 1.85, 0);
 
-  const hand = buildHand(); hand.scale.setScalar(.8); poseHand(hand, 1);
-  hand.userData.fingers.thumbBase.rotation.set(1.2, -.3, -1.5);                     // pouce replié
-  hand.userData.fingers.thumb.forEach((j, k) => j.rotation.x = [.5, .7, .6][k]);
-  hand.rotation.set(-.15, -.25, -Math.PI / 2);                                       // l'index pointe vers la gauche
-  S.add(hand);
+  const turn = new THREE.Group(); S.add(turn);
+  const put = obj => { turn.clear(); turn.add(fitPivot(obj, 3)); };
+  function silhouette(){
+    const g = new THREE.Group(), m = std(0x6B3FA0, { roughness:.35, emissive:0x2A1230 });
+    const body = new THREE.Mesh(new THREE.CapsuleGeometry(.3, 1, 8, 24), m); body.position.y = .8; g.add(body);
+    const head = new THREE.Mesh(new THREE.SphereGeometry(.25, 32, 24), m); head.position.y = 1.72; g.add(head);
+    return g;
+  }
+  put(silhouette());
+  if(PROFIL.avatar) new THREE.GLTFLoader().load(PROFIL.avatar, g => put(g.scene), undefined, () => { $('plateNote').hidden = false; });
 
-  // Onde jaune au bout du doigt
-  const cv = document.createElement('canvas'); cv.width = cv.height = 128; const g = cv.getContext('2d');
-  g.strokeStyle = '#FFE36E'; g.lineWidth = 6; g.beginPath(); g.arc(64, 64, 52, 0, 7); g.stroke();
-  g.fillStyle = '#FFE36E'; g.beginPath(); g.arc(64, 64, 12, 0, 7); g.fill();
-  const ring = new THREE.Sprite(new THREE.SpriteMaterial({ map:new THREE.CanvasTexture(cv), transparent:true, depthWrite:false }));
-  S.add(ring);
+  // Glisser pour faire tourner ; une fois lâché, le personnage revient face à toi
+  let drag = null, user = 0;
+  canvas.addEventListener('pointerdown', e => { drag = e.clientX; canvas.setPointerCapture(e.pointerId); });
+  canvas.addEventListener('pointermove', e => { if(drag === null) return; user += (e.clientX - drag) * .012; drag = e.clientX; });
+  canvas.addEventListener('pointerup', () => { drag = null; });
+  let hopT = -9999;
+  poke = () => { hopT = performance.now(); };                // petit saut quand on choisit une option
 
-  let w = 1, h = 1;
-  const size = () => { w = canvas.clientWidth; h = canvas.clientHeight; if(!w) return; R.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); };
+  const size = () => { const w = canvas.clientWidth, h = canvas.clientHeight; if(!w) return; R.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); };
   new ResizeObserver(size).observe(canvas); size();
 
-  const tip = new THREE.Vector3(); let pokeT = -9999; poke = () => { pokeT = performance.now(); };
   let running = false; const t0 = performance.now();
-
   function frame(now){
-    const time = (now - t0) / 1000;
-    // Point visé à l'écran : juste à droite du libellé sélectionné
-    const r = items[sel].querySelector('.menu__label').getBoundingClientRect(), cr = canvas.getBoundingClientRect();
-    const sx = r.right - cr.left + 28, sy = r.top + r.height / 2 - cr.top;
-    const visH = 2 * cam.position.z * Math.tan(THREE.MathUtils.degToRad(cam.fov / 2)), visW = visH * cam.aspect;
-    const tx = (sx / w - .5) * visW, ty = (.5 - sy / h) * visH;
-    const pk = Math.max(0, 1 - (now - pokeT) / 350), push = Math.sin(pk * Math.PI) * .35;
-    const bob = reduce ? 0 : Math.sin(time * 2) * .04;
-    hand.updateMatrixWorld(true); hand.userData.tip.getWorldPosition(tip);
-    hand.position.x += ((tx - push + bob) - tip.x) * .18;
-    hand.position.y += (ty - tip.y) * .18;
-    hand.rotation.y = -.25 + Math.sin(time * .8) * (reduce ? 0 : .06);
-    ring.position.set(tip.x - .18, tip.y, tip.z);
-    const pl = reduce ? 0 : (time * .9) % 1, s = .25 + pl * .35;
-    ring.scale.set(s, s, 1); ring.material.opacity = reduce ? .9 : 1 - pl;
+    const t = (now - t0) / 1000;
+    if(drag === null) user *= .94;
+    // Pose de repos : léger trois-quarts, balancement et respiration
+    turn.rotation.y = -.35 + user + (reduce ? 0 : Math.sin(t * .6) * .12);
+    turn.scale.y = 1 + (reduce ? 0 : Math.sin(t * 1.8) * .006);
+    const k = Math.min(1, (now - hopT) / 320); turn.position.y = Math.sin(k * Math.PI) * .2;
     R.render(S, cam);
     if(running) requestAnimationFrame(frame);
   }

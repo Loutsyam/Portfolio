@@ -12,6 +12,7 @@ const SHOWREEL = { video:'', poster:'' };
 const PROFIL = {
   pseudo:'Loulou',
   classe:'Créateur multimédia',
+  avatar:'',
   histoire:['Hi, I’m Loutsyam, a multimedia student passionate about 3D creation. I love bringing ideas to life through shapes, lighting, and the small details that make a project stand out.','For me, it’s not just about making something look good, but about building visual worlds and experiences that leave an impact. I created this space to let my work speak for itself and maybe so we can imagine something even more ambitious together.'],
   histoireLangue:'en',
   traits:['Calme','Discret','Pro','Un brin badass'],
@@ -22,7 +23,7 @@ const PROFIL = {
 
 const DISCIPLINES = { '3D':'3D', '2D':'Illustration 2D', Photo:'Photographie', 'Vidéo':'Vidéo', Motion:'Motion design' };
 
-/* Tous les projets (« quêtes »).
+/* Tous les projets.
    cat     : 3D, 2D, Photo, Vidéo ou Motion
    cadre   : universitaire, perso, ou vide (pas d'étiquette)
    Médias  : img (une image), images:[...] (galerie), video (.mp4), demo (modèle généré), glb (ton fichier .glb) */

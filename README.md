@@ -1,26 +1,27 @@
 # Portfolio de Loutsyam Sanchez-Perrault
 
-Portfolio façon interface de jeu vidéo : écran titre (l'arche), menu principal avec une main 3D qui sert de curseur, et six écrans.
+Portfolio façon interface de jeu vidéo : écran titre (l'arche), menu principal avec ton autoportrait 3D présenté comme un personnage, et six écrans.
 
 ## Structure
 
 ```
 index.html          Écran titre + menu principal
-quetes.html         Projets (inventaire / journal) + fenêtre d'inspection
+projets.html        Projets (inventaire / journal) + fenêtre d'inspection
 profil.html         Fiche de personnage
 competences.html    Arbre de talents
 cinematique.html    Showreel
 influences.html     Collection d'influences
 contact.html        Multijoueur (contact)
+mentions-legales.html Mentions légales et données personnelles
 
 css/style.css       Styles communs à toutes les pages
 
 js/data.js          TON CONTENU : projets, profil, compétences, liens (le fichier à modifier)
 js/core.js          Commun à toutes les pages : HUD, sons, raccourcis clavier
-js/hand.js          La main 3D (modèle et poses des doigts)
+js/hand.js          Main 3D procédurale (modèle de démo du projet « Main, étude »)
 js/three-kit.js     Outils 3D partagés : lumières, modèles de démo, vignettes 3D
-js/menu.js          Écran titre + menu + main curseur (index.html)
-js/quetes.js        Page Quêtes
+js/menu.js          Écran titre + menu + présentation du personnage (index.html)
+js/projets.js       Page Projets
 js/inspect.js       Fenêtre d'inspection d'un projet (3D, images, vidéo)
 js/profil.js, competences.js, cinematique.js, influences.js, contact.js
 
@@ -28,7 +29,9 @@ admin/              Espace admin local (à ne pas mettre en ligne)
 
 assets/logo.svg     Ton logo (maki sur la spirale)
 assets/arche.svg    Ton arche (version d'origine ; une copie est intégrée dans index.html pour animer les étoiles)
-assets/img/         Images des projets et ta photo
+assets/img/         Images des projets, des influences et ta photo
+assets/video/       Vidéos des projets (.mp4, compressées pour le web)
+assets/3d/          Modèles 3D (.glb) des projets et ton autoportrait
 ```
 
 ## Lancer le site en local
@@ -72,14 +75,15 @@ Tout se passe dans `js/data.js`, dans la liste `PROJETS` :
   - `glb: 'assets/3d/mon-modele.glb'` pour un modèle 3D à faire tourner (exporte depuis Blender en glTF binaire)
 
 Pour ton showreel : `SHOWREEL.video` dans le même fichier.
+Pour ton autoportrait 3D du menu : `PROFIL.avatar` (un `.glb`).
 
 ## Conventions CSS (BEM)
 
 Les classes suivent la méthode BEM : `.bloc`, `.bloc__element`, `.bloc--modificateur`.
 
-- Un bloc est un composant autonome : `.quest-card`, `.panel`, `.inspect`, `.menu`…
-- Un élément n'existe que dans son bloc : `.quest-card__title`, `.menu__link`.
-- Un modificateur est une variante ou un état : `.quest-card--perso`, `.toast--visible`.
+- Un bloc est un composant autonome : `.project-card`, `.panel`, `.inspect`, `.menu`…
+- Un élément n'existe que dans son bloc : `.project-card__title`, `.menu__link`.
+- Un modificateur est une variante ou un état : `.project-card--perso`, `.toast--visible`.
 - On style toujours une classe, jamais une balise dans un bloc (`.talent__title`, pas `.talent h2`).
 - Les états d'accessibilité (`aria-pressed`, `aria-current`) et les `data-*` pilotés par le JS
   (`data-mode`, `data-hand`) servent directement d'états, sans classe en double.
@@ -88,5 +92,5 @@ Les classes suivent la méthode BEM : `.bloc`, `.bloc__element`, `.bloc--modific
 
 ## Dépendances
 
-- three.js 0.147 depuis le CDN jsDelivr (pages avec de la 3D : index, quêtes, cinématique)
+- three.js 0.147 depuis le CDN jsDelivr (pages avec de la 3D : index, projets, cinématique)
 - Polices Google Fonts : Bricolage Grotesque et Hanken Grotesk

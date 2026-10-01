@@ -4,18 +4,17 @@
    ===================================================================== */
 
 const $ = id => document.getElementById(id);
-const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 // Échappe un texte avant de l'insérer dans du HTML (guillemets, chevrons...)
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' })[c]);
 const byId = Object.fromEntries(PROJETS.map(p => [p.id, p]));
 // Cadre d'un projet : étiquette affichée sur les cartes et dans la fiche (vide = pas d'étiquette)
 const CADRE = { universitaire:'Universitaire', perso:'Perso' };
-const PAGE = document.body.dataset.screen;            // menu, quetes, profil...
+const PAGE = document.body.dataset.screen;            // menu, projets, profil...
 
 // Les six écrans du menu, utilisés par le menu et par la barre d'exploration
 const MENU = [
-  { id:'quetes',      href:'quetes.html',      lb:'Projets',     ds:'Mes réalisations' },
+  { id:'projets',     href:'projets.html',      lb:'Projets',     ds:'Mes réalisations' },
   { id:'profil',      href:'profil.html',      lb:'Profil',      ds:'Qui je suis' },
   { id:'competences', href:'competences.html', lb:'Compétences', ds:'Ce que je sais faire' },
   { id:'cinematique', href:'cinematique.html', lb:'Cinématique', ds:'Mon showreel' },
@@ -66,7 +65,7 @@ try{ localStorage.removeItem('lsp-ach'); localStorage.removeItem('lsp-visited');
 /* ---- Barre des commandes (rappel des touches) ---- */
 const PROMPTS = {
   menu:   '<span class="prompts__item"><kbd>↑</kbd><kbd>↓</kbd> Naviguer</span><span class="prompts__item"><kbd>Entrée</kbd> Choisir</span>',
-  quetes: '<span class="prompts__item"><kbd>Q</kbd><kbd>E</kbd> Onglets</span><span class="prompts__item"><kbd>Tab</kbd> Parcourir</span><span class="prompts__item"><kbd>Entrée</kbd> Inspecter</span><span class="prompts__item"><kbd>Échap</kbd> Menu</span>'
+  projets:'<span class="prompts__item"><kbd>Q</kbd><kbd>E</kbd> Onglets</span><span class="prompts__item"><kbd>Tab</kbd> Parcourir</span><span class="prompts__item"><kbd>Entrée</kbd> Inspecter</span><span class="prompts__item"><kbd>Échap</kbd> Menu</span>'
 };
 $('prompts').innerHTML = PROMPTS[PAGE] || '<span class="prompts__item"><kbd>Échap</kbd> Retour au menu</span>';
 

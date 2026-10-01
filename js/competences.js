@@ -7,6 +7,6 @@ $('tree').innerHTML = COMPETENCES.map(c => {
     <div class="talent__head"><h2 class="talent__title">${esc(c.nom)}</h2></div>
     <p class="talent__tool">${esc(c.outil)} · ${n} projet${n > 1 ? 's' : ''}</p>
     <ul class="talent__nodes">${c.items.map(x => `<li class="talent__node">${esc(x)}</li>`).join('')}</ul>
-    <a class="btn talent__link" href="quetes.html?cat=${encodeURIComponent(c.cat)}">Voir les projets</a>
+    <a class="btn talent__link" href="projets.html?cat=${encodeURIComponent(c.cat)}">Voir les projets</a>
   </div>`;
 }).join('');

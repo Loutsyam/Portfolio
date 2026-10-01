@@ -128,7 +128,7 @@ function parseData(src){
 function normalize(d){
   d.LIENS = { artstation:'', linkedin:'', instagram:'', email:'', ...d.LIENS };
   d.SHOWREEL = { video:'', poster:'', ...d.SHOWREEL };
-  d.PROFIL = { pseudo:'', classe:'', histoire:[], histoireLangue:'fr', traits:[], origines:[], compagnon:'', equipement:[], ...d.PROFIL };
+  d.PROFIL = { pseudo:'', classe:'', avatar:'', histoire:[], histoireLangue:'fr', traits:[], origines:[], compagnon:'', equipement:[], ...d.PROFIL };
   d.DISCIPLINES = d.DISCIPLINES || { '3D':'3D', '2D':'Illustration 2D', 'Photo':'Photographie', 'Vidéo':'Vidéo', 'Motion':'Motion design' };
   d.PROJETS = d.PROJETS || []; d.COMPETENCES = d.COMPETENCES || []; d.INFLUENCES = d.INFLUENCES || [];
   d.PROJETS.forEach(p => { delete p.rarete; p.cadre = CADRE_OK(p.cadre); });   // ancien système de rareté retiré
@@ -177,7 +177,7 @@ ${Object.entries(d.PROFIL).map(([k, v]) => '  ' + key(k) + ':' + lit(v)).join(',
 
 const DISCIPLINES = ${lit(d.DISCIPLINES)};
 
-/* Tous les projets (« quêtes »).
+/* Tous les projets.
    cat     : 3D, 2D, Photo, Vidéo ou Motion
    cadre   : universitaire, perso, ou vide (pas d'étiquette)
    Médias  : img (une image), images:[...] (galerie), video (.mp4), demo (modèle généré), glb (ton fichier .glb) */
@@ -505,6 +505,8 @@ function drawProfil(m){
       text('Pseudo', P, 'pseudo'),
       text('Classe', P, 'classe'),
       text('Animal totem', P, 'compagnon'))),
+    panel('Autoportrait 3D', grid(
+      media('Modèle 3D (.glb)', P, 'avatar', 'glb', { wide:true, hint:'Affiché sur son socle dans le menu principal. Sans modèle, une silhouette l’attend.' }))),
     panel('Histoire', grid(
       text('Texte', histoire, 'v', { rows:8, wide:true, hint:'Laisse une ligne vide entre deux paragraphes.',
         on:v => { P.histoire = v.split(/\n\s*\n/).map(s => s.trim()).filter(Boolean); } }),

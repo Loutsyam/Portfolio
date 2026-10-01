@@ -1,5 +1,5 @@
 /* =====================================================================
-   INSPECTION D'UNE QUÊTE (fenêtre projet)
+   INSPECTION D'UN PROJET (fenêtre projet)
    3D : objet à faire tourner dans le cercle. 2D et photo : image ou galerie.
    Vidéo et motion : lecteur 16:9.
    ===================================================================== */

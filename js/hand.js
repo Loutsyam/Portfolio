@@ -1,5 +1,5 @@
-THREE.ColorManagement&&(THREE.ColorManagement.legacyMode=false);
-/* Main 3D procédurale : poignet, paume, 4 doigts à 3 phalanges, pouce. */
+/* Main 3D procédurale (poignet, paume, 4 doigts à 3 phalanges, pouce),
+   utilisée par le modèle de démonstration du projet « Main, étude ». */
 function buildHand(opts={}){
   const skin=new THREE.MeshPhysicalMaterial({color:opts.skin||0xC98A6C,roughness:.55,clearcoat:.08,clearcoatRoughness:.7,envMapIntensity:.45});
   const nailMat=new THREE.MeshPhysicalMaterial({color:0xD9A095,roughness:.35,clearcoat:.4,envMapIntensity:.5});
