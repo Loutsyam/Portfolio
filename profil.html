@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Profil · Loutsyam Sanchez-Perrault</title>
+<meta name="description" content="Qui est Loutsyam Sanchez-Perrault.">
+<meta name="theme-color" content="#1b0b20">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-screen="profil">
+
+<div class="backdrop" aria-hidden="true"></div>
+
+<!-- HUD : barre du haut commune -->
+<header class="hud">
+  <a class="btn back" href="index.html" aria-label="Retour au menu"><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 18l-6-6 6-6"/></svg>Menu</a>
+  <a class="brand" href="index.html" aria-label="Menu principal"><img src="assets/logo.svg" alt=""><span>Loutsyam</span></a>
+  <span class="crumb">Menu / <b>Profil</b></span>
+  <div class="hud-right">
+    <button class="icon-btn" id="achBtn" aria-label="Succès"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg><span class="badge" id="achCount">0</span></button>
+    <button class="icon-btn" id="soundBtn" aria-pressed="false" aria-label="Son de l'interface"><svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg><svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M22 9l-6 6M16 9l6 6"/></svg></button>
+  </div>
+</header>
+
+<main>
+  <section class="screen">
+    <div class="inner">
+      <div class="scr-head"><h1 tabindex="-1">Profil<small>Qui je suis, en fiche de personnage</small></h1></div>
+      <div class="sheet">
+        <div class="panel portrait">
+          <div class="frame"><img src="assets/arche.svg" alt="Arche en pierre ouvrant sur un ciel de coucher de soleil"></div>
+          <h2>Loutsyam<br>Sanchez-Perrault</h2>
+          <p class="cls" id="pCls"></p>
+          <p class="ps" id="pPseudo"></p>
+        </div>
+        <div class="stack">
+          <div class="panel box bio" id="pBio"><p class="ptitle">Histoire</p></div>
+        </div>
+        <div class="col3 stack">
+          <div class="panel box"><p class="ptitle">Origines</p><div class="tags" id="pOrig"></div></div>
+          <div class="panel box"><p class="ptitle">Animal totem</p><div class="companion"><img src="assets/logo.svg" alt=""><p><b id="pComp"></b></p></div></div>
+          <div class="panel box"><p class="ptitle">Équipement</p><div class="slots" id="pGear"></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Interface commune : rappel des touches, succès, messages -->
+<div class="prompts" id="prompts" aria-hidden="true"></div>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<div class="toast" id="toast" role="status"></div>
+<dialog class="achs" id="achs" aria-labelledby="achsT">
+  <div class="panel box">
+    <p class="ptitle" id="achsT">Succès</p>
+    <ul id="achList"></ul>
+    <button class="btn" id="achsClose">Fermer</button>
+  </div>
+</dialog>
+
+<script src="js/data.js"></script>
+<script src="js/core.js"></script>
+<script src="js/profil.js"></script>
+</body>
+</html>

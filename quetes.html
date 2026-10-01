@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Projets · Loutsyam Sanchez-Perrault</title>
+<meta name="description" content="Tous les projets de Loutsyam : 3D, 2D, photo, vidéo, motion.">
+<meta name="theme-color" content="#1b0b20">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-screen="quetes">
+<!-- Fenêtre d'inspection d'un projet -->
+<dialog class="pm" id="pm" aria-labelledby="pmTitle">
+  <div class="pm-top"><span class="crumb" id="pmCrumb"></span><button class="btn" id="pmClose">Fermer <kbd>Échap</kbd></button></div>
+  <div class="pm-in">
+    <div class="stage">
+      <div class="circle-wrap" id="circleWrap">
+        <div class="circle" id="circle" data-mode="image">
+          <img class="layer" id="circleImg" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="">
+          <div class="gl" id="gl"></div>
+          <span class="drag-hint">Glisse pour tourner l’objet</span>
+        </div>
+      </div>
+      <div id="flatWrap" hidden><div class="flat" id="flat"></div><div class="gallery" id="gallery"></div></div>
+    </div>
+    <div class="panel pm-info">
+      <p class="rarl" id="pmRar"></p>
+      <h2 id="pmTitle"></h2>
+      <dl><dt>Discipline</dt><dd id="pmKind"></dd><dt>Année</dt><dd id="pmYear"></dd><dt>Outils</dt><dd id="pmTools"></dd><dt>Catégorie</dt><dd id="pmTags"></dd></dl>
+      <p id="pmDesc"></p>
+      <div class="tools">
+        <label class="pose" data-for="hand">Geste <input type="range" id="poseRange" min="0" max="100" value="100" aria-label="Plier les doigts"></label>
+        <button class="btn" id="btnRotate" aria-pressed="true">Rotation</button>
+        <button class="btn" id="btnWire" aria-pressed="false">Filaire</button>
+        <button class="btn" id="btnReset">Recentrer</button>
+        <button class="btn" id="btnFull">Plein écran</button>
+      </div>
+      <div class="pm-nav">
+        <button id="pmPrev"><small>Projet précédent</small><b id="pmPrevT"></b></button>
+        <button id="pmNext"><small>Projet suivant</small><b id="pmNextT"></b></button>
+      </div>
+    </div>
+  </div>
+</dialog>
+<div class="backdrop" aria-hidden="true"></div>
+
+<!-- HUD : barre du haut commune -->
+<header class="hud">
+  <a class="btn back" href="index.html" aria-label="Retour au menu"><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 18l-6-6 6-6"/></svg>Menu</a>
+  <a class="brand" href="index.html" aria-label="Menu principal"><img src="assets/logo.svg" alt=""><span>Loutsyam</span></a>
+  <span class="crumb">Menu / <b>Projets</b></span>
+  <div class="hud-right">
+    <button class="icon-btn" id="achBtn" aria-label="Succès"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg><span class="badge" id="achCount">0</span></button>
+    <button class="icon-btn" id="soundBtn" aria-pressed="false" aria-label="Son de l'interface"><svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg><svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M22 9l-6 6M16 9l6 6"/></svg></button>
+  </div>
+</header>
+
+<main>
+  <section class="screen">
+    <div class="inner">
+      <div class="scr-head"><h1 tabindex="-1">Projets<small>Tous mes projets, des plus rares aux plus courants</small></h1></div>
+      <div class="qbar">
+        <div class="tabs" id="qTabs" role="group" aria-label="Filtrer par discipline"><span class="hint"><kbd>Q</kbd></span></div>
+        <div class="tabs" role="group" aria-label="Affichage">
+          <button class="btn" id="vInv" aria-pressed="true">Inventaire</button>
+          <button class="btn" id="vLog" aria-pressed="false">Journal</button>
+        </div>
+      </div>
+      <div class="inv" id="qInv"></div>
+      <div class="log" id="qLog" hidden></div>
+      <p class="empty" id="qEmpty" hidden>Aucun projet dans cette discipline pour l’instant.</p>
+    </div>
+  </section>
+</main>
+
+<!-- Interface commune : rappel des touches, succès, messages -->
+<div class="prompts" id="prompts" aria-hidden="true"></div>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<div class="toast" id="toast" role="status"></div>
+<dialog class="achs" id="achs" aria-labelledby="achsT">
+  <div class="panel box">
+    <p class="ptitle" id="achsT">Succès</p>
+    <ul id="achList"></ul>
+    <button class="btn" id="achsClose">Fermer</button>
+  </div>
+</dialog>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/loaders/GLTFLoader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/environments/RoomEnvironment.js"></script>
+<script src="js/hand.js"></script>
+<script src="js/data.js"></script>
+<script src="js/core.js"></script>
+<script src="js/three-kit.js"></script>
+<script src="js/inspect.js"></script>
+<script src="js/quetes.js"></script>
+</body>
+</html>

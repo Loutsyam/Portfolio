@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin · Portfolio</title>
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+<!-- Écran de connexion au dossier du site -->
+<section class="gate" id="gate">
+  <div class="card">
+    <img src="../assets/logo.svg" alt="" class="logo">
+    <h1>Espace admin</h1>
+    <p>Ouvre le dossier du site (celui qui contient <code>index.html</code> et <code>js/</code>). L'admin modifie <code>js/data.js</code> et copie tes fichiers dans <code>assets/</code>, directement sur ton ordinateur. Rien n'est envoyé en ligne.</p>
+    <div class="gate-btns" id="gateBtns"></div>
+    <p class="note" id="gateNote"></p>
+  </div>
+</section>
+
+<!-- Interface d'édition -->
+<div class="app" id="app" hidden>
+  <header class="top">
+    <img src="../assets/logo.svg" alt="" class="logo">
+    <b>Admin</b>
+    <span class="folder" id="folder"></span>
+    <span class="status" id="status"></span>
+    <a class="btn ghost" href="../index.html" target="_blank" rel="noopener">Voir le site</a>
+    <button class="btn primary" id="saveBtn" title="Ctrl + S">Enregistrer</button>
+  </header>
+  <nav class="side" id="nav" aria-label="Sections"></nav>
+  <main class="main" id="main"></main>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script src="admin.js"></script>
+</body>
+</html>
