@@ -47,6 +47,12 @@ python -m http.server
 
 puis va sur http://localhost:8000. Un serveur est nécessaire pour charger tes fichiers `.glb` et `.mp4`.
 
+## Mise en ligne (GitHub Pages)
+
+Le site est publié par GitHub Pages depuis la branche `main` : chaque `git push` met le site en ligne à jour
+(compte une minute). Le dossier `admin/` est ignoré par Git, il n'est donc jamais publié.
+Le fichier vide `.nojekyll` dit à GitHub de servir les fichiers tels quels, sans les transformer.
+
 ## Espace admin (`admin/`)
 
 Une interface façon WordPress pour tout modifier sans toucher au code : projets, profil, compétences,

@@ -1345,11 +1345,6 @@ body:not([data-screen="menu"]) .hud__back {
   font-weight: 600;
   overflow-wrap: anywhere;
 }
-/* Information encore à renseigner : bien visible pour ne pas l'oublier */
-.legal__value--todo {
-  color: var(--gold);
-  font-style: italic;
-}
 .legal__list {
   margin: 0 0 0.8rem;
   padding-left: 1.2rem;
