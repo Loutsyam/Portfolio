@@ -8,11 +8,11 @@
   const el = $('intro'); if(!el) return;
   let seen = false; try{ seen = sessionStorage.getItem('lsp-intro') === '1'; }catch(e){}
   if(seen){ el.remove(); return; }
-  document.documentElement.classList.add('intro-lock');
+  document.documentElement.classList.add('no-scroll');
   let done = false, auto = null;
   const start = () => requestAnimationFrame(() => requestAnimationFrame(() => {
     if(done) return;
-    el.classList.add('in'); auto = setTimeout(enter, 5000);
+    el.classList.add('intro--in'); auto = setTimeout(enter, 5000);
     $('introEnter').focus({ preventScroll:true });
   }));
   if(document.readyState === 'complete') start(); else addEventListener('load', start, { once:true });
@@ -20,12 +20,12 @@
   function enter(){
     if(done) return; done = true; clearTimeout(auto);
     try{ sessionStorage.setItem('lsp-intro', '1'); }catch(e){}
-    blip('ok'); el.classList.add('go');
+    blip('ok'); el.classList.add('intro--go');
     const d = reduce ? 300 : 1150;
-    setTimeout(() => el.classList.add('out'), d);
+    setTimeout(() => el.classList.add('intro--out'), d);
     setTimeout(() => {
-      el.remove(); document.documentElement.classList.remove('intro-lock');
-      dispatchEvent(new Event('resize')); unlock('arche'); items[sel].focus({ preventScroll:true });
+      el.remove(); document.documentElement.classList.remove('no-scroll');
+      dispatchEvent(new Event('resize')); items[sel].focus({ preventScroll:true });
     }, d + 650);
   }
   el.addEventListener('click', enter);
@@ -35,14 +35,14 @@
 })();
 
 /* ---- Menu principal ---- */
-const MARK = '<svg class="mk" viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0L10 6L0 12Z" fill="currentColor"/></svg>';
+const MARK = '<svg class="menu__marker" viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0L10 6L0 12Z" fill="currentColor"/></svg>';
 let sel = 0; const items = [];
 let poke = () => {};
 
 MENU.forEach((m, i) => {
   const li = document.createElement('li'); li.setAttribute('role', 'none');
-  const a = document.createElement('a'); a.className = 'mi'; a.href = m.href; a.setAttribute('role', 'menuitem');
-  a.innerHTML = `${MARK}<span class="lb">${m.lb}</span><span class="ds">${m.ds}</span>`;
+  const a = document.createElement('a'); a.className = 'menu__link'; a.href = m.href; a.setAttribute('role', 'menuitem');
+  a.innerHTML = `${MARK}<span class="menu__label">${m.lb}</span><span class="menu__desc">${m.ds}</span>`;
   a.onmouseenter = () => select(i);
   a.onfocus = () => select(i, false);
   a.onclick = e => {                       // petit coup de doigt avant de changer de page
@@ -97,7 +97,7 @@ if(GL_OK)(function(){
   function frame(now){
     const time = (now - t0) / 1000;
     // Point visé à l'écran : juste à droite du libellé sélectionné
-    const r = items[sel].querySelector('.lb').getBoundingClientRect(), cr = canvas.getBoundingClientRect();
+    const r = items[sel].querySelector('.menu__label').getBoundingClientRect(), cr = canvas.getBoundingClientRect();
     const sx = r.right - cr.left + 28, sy = r.top + r.height / 2 - cr.top;
     const visH = 2 * cam.position.z * Math.tan(THREE.MathUtils.degToRad(cam.fov / 2)), visW = visH * cam.aspect;
     const tx = (sx / w - .5) * visW, ty = (.5 - sy / h) * visH;

@@ -1,8 +1,11 @@
 /* =====================================================================
    PAGE QUÊTES : inventaire (grille) et journal (liste)
    ===================================================================== */
-const ORDRE = { legendaire:0, epique:1, rare:2 };
-const sorted = [...PROJETS].sort((a, b) => (ORDRE[a.rarete] - ORDRE[b.rarete]) || b.annee - a.annee);
+// Du plus récent au plus ancien ; à année égale, l'ordre de data.js est conservé
+const sorted = [...PROJETS].sort((a, b) => b.annee - a.annee);
+// Modificateur BEM et texte de l'étiquette de cadre (rien si le cadre n'est pas précisé)
+const cadreMod = (bloc, p) => CADRE[p.cadre] ? ` ${bloc}--${p.cadre}` : '';
+const cadreTxt = p => CADRE[p.cadre] || '';
 const TABS = { Tout:'Tout', ...DISCIPLINES };
 const urlCat = new URLSearchParams(location.search).get('cat');   // quetes.html?cat=3D
 let qFilter = TABS[urlCat] ? urlCat : 'Tout', qView = 'inv';
@@ -12,11 +15,11 @@ const tabBtns = [];
 Object.entries(TABS).forEach(([k, lab]) => {
   const n = k === 'Tout' ? PROJETS.length : PROJETS.filter(p => p.cat === k).length;
   const b = document.createElement('button'); b.className = 'btn'; b.dataset.k = k;
-  b.innerHTML = `${lab}<sup>${n}</sup>`;
+  b.innerHTML = `${lab}<sup class="btn__count">${n}</sup>`;
   b.onclick = () => { setFilter(k); blip('move'); };
   tabBtns.push(b); $('qTabs').appendChild(b);
 });
-$('qTabs').insertAdjacentHTML('beforeend', '<span class="hint"><kbd>E</kbd></span>');
+$('qTabs').insertAdjacentHTML('beforeend', '<span class="tabs__hint"><kbd>E</kbd></span>');
 
 const listQ = () => sorted.filter(p => qFilter === 'Tout' || p.cat === qFilter);
 function setFilter(k){
@@ -39,9 +42,10 @@ $('vLog').onclick = () => setView('log');
 const cInv = new Map(), cLog = new Map();
 function itemEl(p){
   if(cInv.has(p.id)) return cInv.get(p.id);
-  const b = document.createElement('button'); b.className = 'item'; b.dataset.r = p.rarete;
-  b.innerHTML = `<span class="card"><span class="media"><span class="rar">${RAR[p.rarete]}</span></span><span class="nm"><b></b><span>${p.annee}</span></span><span class="ty">${DISCIPLINES[p.cat]}</span></span>`;
-  b.querySelector('b').textContent = p.titre;
+  const b = document.createElement('button'); b.className = 'quest-card' + cadreMod('quest-card', p);
+  const badge = cadreTxt(p) ? `<span class="quest-card__badge">${cadreTxt(p)}</span>` : '';
+  b.innerHTML = `<span class="quest-card__frame"><span class="media">${badge}</span><span class="quest-card__head"><b class="quest-card__title"></b><span class="quest-card__year">${p.annee}</span></span><span class="quest-card__type">${DISCIPLINES[p.cat]}</span></span>`;
+  b.querySelector('.quest-card__title').textContent = p.titre;
   b.querySelector('.media').prepend(mediaFor(p));
   b.onpointerenter = () => { TH.hover = p.id; }; b.onpointerleave = () => { TH.hover = null; }; b.onfocus = () => { TH.hover = p.id; };
   b.onclick = () => { blip('ok'); openProject(p, listQ()); };
@@ -49,10 +53,10 @@ function itemEl(p){
 }
 function rowEl(p){
   if(cLog.has(p.id)) return cLog.get(p.id);
-  const b = document.createElement('button'); b.className = 'qrow'; b.dataset.r = p.rarete;
-  b.innerHTML = `<span class="media"></span><span><b></b><small>${DISCIPLINES[p.cat]} · ${esc(p.outils)}</small></span><span class="rr">${RAR[p.rarete]}</span><span class="yr">${p.annee}</span>`;
-  b.querySelector('b').textContent = p.titre;
-  b.querySelector('.media').appendChild(mediaFor(p, { w:160, h:160 }));
+  const b = document.createElement('button'); b.className = 'quest-row' + cadreMod('quest-row', p);
+  b.innerHTML = `<span class="media quest-row__media"></span><span><b class="quest-row__title"></b><small class="quest-row__meta">${DISCIPLINES[p.cat]} · ${esc(p.outils)}</small></span><span class="quest-row__cadre">${cadreTxt(p)}</span><span class="quest-row__year">${p.annee}</span>`;
+  b.querySelector('.quest-row__title').textContent = p.titre;
+  b.querySelector('.media').appendChild(mediaFor(p, { w:160, h:160, compact:true }));
   b.onclick = () => { blip('ok'); openProject(p, listQ()); };
   cLog.set(p.id, b); return b;
 }

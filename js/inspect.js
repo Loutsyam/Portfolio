@@ -13,12 +13,13 @@ function setMode(m){
 }
 
 function openProject(p, list){
-  unlock('quete');
   navList = list && list.length ? list : PROJETS;
   const i = navList.indexOf(p), n = navList.length;
   $('flat').querySelector('video')?.pause();
-  $('pmRar').textContent = RAR[p.rarete]; $('pmRar').style.color = RARCOL[p.rarete];
-  $('pmCrumb').innerHTML = `Projets / <b>${p.cat === '3D' ? 'Inspection' : 'Projet'}</b>`;
+  const cadre = CADRE[p.cadre];                        // « Projet universitaire », « Projet perso » ou rien
+  $('pmCadre').hidden = !cadre; $('pmCadre').textContent = cadre ? 'Projet ' + cadre.toLowerCase() : '';
+  $('pmCadre').className = 'inspect__cadre' + (cadre ? ' inspect__cadre--' + p.cadre : '');
+  $('pmCrumb').innerHTML = `Projets / <b class="crumb__current">${p.cat === '3D' ? 'Inspection' : 'Projet'}</b>`;
   $('pmTitle').textContent = p.titre; $('pmKind').textContent = DISCIPLINES[p.cat]; $('pmYear').textContent = p.annee;
   $('pmTools').textContent = p.outils; $('pmTags').textContent = p.tags; $('pmDesc').textContent = p.desc;
   const pp = navList[(i - 1 + n) % n], np = navList[(i + 1) % n];
@@ -30,26 +31,26 @@ function openProject(p, list){
   const useCircle = p.cat === '3D';
   $('circleWrap').hidden = !useCircle; $('flatWrap').hidden = useCircle;
   if(useCircle){
-    circle.classList.remove('touched');
+    circle.classList.remove('viewer__circle--touched');
     if(is3D(p)) load3D(p); else { circleImg.src = p.img || ''; circleImg.alt = p.titre; setMode('image'); }
   } else { setMode('flat'); fillFlat(p); }
-  pm.querySelector('.pm-in').scrollTop = 0;
+  pm.querySelector('.inspect__body').scrollTop = 0;
 }
 
 function fillFlat(p){
   const f = $('flat'), g = $('gallery'); f.replaceChildren(); g.replaceChildren();
-  const vid = p.cat === 'Vidéo' || p.cat === 'Motion'; f.classList.toggle('wide', vid);
+  const vid = p.cat === 'Vidéo' || p.cat === 'Motion'; f.classList.toggle('flat--wide', vid); f.classList.remove('flat--animated');
   if(vid && p.video){
-    const v = document.createElement('video'); v.src = p.video; v.controls = true; v.playsInline = true;
+    const v = document.createElement('video'); v.className = 'flat__media flat__media--video'; v.src = p.video; v.controls = true; v.playsInline = true;
     if(p.poster) v.poster = p.poster; f.appendChild(v); return;
   }
   const imgs = p.images && p.images.length ? p.images : (p.img ? [p.img] : []);
-  if(!imgs.length){ f.classList.add('showmotion'); f.appendChild(placeholder(p)); return; }
-  const big = document.createElement('img'); big.src = imgs[0]; big.alt = p.titre; f.appendChild(big);
+  if(!imgs.length){ f.classList.add('flat--animated'); f.appendChild(placeholder(p)); return; }
+  const big = document.createElement('img'); big.className = 'flat__media'; big.src = imgs[0]; big.alt = p.titre; f.appendChild(big);
   if(imgs.length > 1) imgs.forEach((s, k) => {
-    const b = document.createElement('button');
+    const b = document.createElement('button'); b.className = 'gallery__thumb';
     b.setAttribute('aria-label', 'Image ' + (k + 1)); b.setAttribute('aria-current', String(k === 0));
-    b.innerHTML = `<img src="${esc(s)}" alt="">`;
+    b.innerHTML = `<img class="gallery__img" src="${esc(s)}" alt="">`;
     b.onclick = () => { big.src = s; g.querySelectorAll('button').forEach(x => x.setAttribute('aria-current', String(x === b))); };
     g.appendChild(b);
   });
@@ -68,7 +69,7 @@ pm.addEventListener('keydown', e => {
 
 /* ---- Visualiseur 3D du cercle ---- */
 function initV(){
-  const R = new THREE.WebGLRenderer({ antialias:true, alpha:true });
+  const R = new THREE.WebGLRenderer({ antialias:true, alpha:true }); R.domElement.className = 'viewer__canvas';
   R.setPixelRatio(Math.min(devicePixelRatio, 2)); R.outputEncoding = THREE.sRGBEncoding; R.toneMapping = THREE.ACESFilmicToneMapping;
   R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap; $('gl').appendChild(R.domElement);
   const S = new THREE.Scene(); S.environment = envFor(R);
@@ -79,7 +80,7 @@ function initV(){
   const cam = new THREE.PerspectiveCamera(32, 1, .05, 100);
   const C = new THREE.OrbitControls(cam, R.domElement);
   C.enableDamping = true; C.autoRotate = rotateOn; C.autoRotateSpeed = 1.5; C.maxPolarAngle = Math.PI * .55; C.minDistance = 1; C.maxDistance = 15;
-  R.domElement.addEventListener('pointerdown', () => { circle.classList.add('touched'); unlock('inspecteur'); });
+  R.domElement.addEventListener('pointerdown', () => { circle.classList.add('viewer__circle--touched'); });
   const rs = () => { const s = circle.clientWidth; if(!s) return; R.setSize(s, s, false); cam.aspect = 1; cam.updateProjectionMatrix(); };
   new ResizeObserver(rs).observe(circle); rs();
   V = { R, S, cam, C, loop:() => { C.update(); R.render(S, cam); } };

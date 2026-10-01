@@ -16,7 +16,7 @@ contact.html        Multijoueur (contact)
 css/style.css       Styles communs à toutes les pages
 
 js/data.js          TON CONTENU : projets, profil, compétences, liens (le fichier à modifier)
-js/core.js          Commun à toutes les pages : HUD, sons, succès, raccourcis clavier
+js/core.js          Commun à toutes les pages : HUD, sons, raccourcis clavier
 js/hand.js          La main 3D (modèle et poses des doigts)
 js/three-kit.js     Outils 3D partagés : lumières, modèles de démo, vignettes 3D
 js/menu.js          Écran titre + menu + main curseur (index.html)
@@ -50,7 +50,10 @@ influences, showreel et liens. Elle n'est liée nulle part sur le site.
 1. Ouvre `admin/index.html` dans **Chrome ou Edge** (double-clic suffit, pas besoin de serveur).
 2. Clique sur « Ouvrir le dossier du site » et choisis le dossier racine du portfolio (la première fois seulement ; ensuite « Reprendre »).
 3. Modifie, ajoute tes images / vidéos / `.glb` avec « Choisir un fichier » : ils sont copiés dans `assets/img`, `assets/video` ou `assets/3d`.
-4. **Enregistrer** (ou Ctrl + S) réécrit `js/data.js`. L'ancienne version est gardée dans `admin/sauvegardes/`.
+4. **Enregistrer** (ou Ctrl + S) réécrit `js/data.js`. L'ancienne version est gardée dans `admin/sauvegardes/`
+   (en `.txt` : renomme-la en `data.js` pour la restaurer).
+   Le navigateur vérifie chaque fichier `.js` écrit par une page avant de l'enregistrer : compte une dizaine
+   de secondes, le temps que « Enregistrement… » disparaisse.
 
 Tout se passe sur ton ordinateur : la page ne peut rien modifier sans accès à ton dossier, donc même en ligne
 personne d'autre ne peut s'en servir. Le plus simple reste de **ne pas mettre le dossier `admin/` en ligne**.
@@ -61,7 +64,7 @@ Tes modifications non enregistrées sont gardées en brouillon si la page se fer
 Tout se passe dans `js/data.js`, dans la liste `PROJETS` :
 
 - `cat` : `3D`, `2D`, `Photo`, `Vidéo` ou `Motion`
-- `rarete` : `legendaire` (tes meilleurs projets), `epique` ou `rare`
+- `cadre` : `universitaire` ou `perso` (affiche une étiquette sur la carte), ou vide pour ne rien afficher
 - médias :
   - `img: 'assets/img/mon-image.jpg'` pour une image
   - `images: ['assets/img/a.jpg', 'assets/img/b.jpg']` pour une galerie photo
@@ -69,6 +72,19 @@ Tout se passe dans `js/data.js`, dans la liste `PROJETS` :
   - `glb: 'assets/3d/mon-modele.glb'` pour un modèle 3D à faire tourner (exporte depuis Blender en glTF binaire)
 
 Pour ton showreel : `SHOWREEL.video` dans le même fichier.
+
+## Conventions CSS (BEM)
+
+Les classes suivent la méthode BEM : `.bloc`, `.bloc__element`, `.bloc--modificateur`.
+
+- Un bloc est un composant autonome : `.quest-card`, `.panel`, `.inspect`, `.menu`…
+- Un élément n'existe que dans son bloc : `.quest-card__title`, `.menu__link`.
+- Un modificateur est une variante ou un état : `.quest-card--perso`, `.toast--visible`.
+- On style toujours une classe, jamais une balise dans un bloc (`.talent__title`, pas `.talent h2`).
+- Les états d'accessibilité (`aria-pressed`, `aria-current`) et les `data-*` pilotés par le JS
+  (`data-mode`, `data-hand`) servent directement d'états, sans classe en double.
+- Exceptions assumées : les styles de base des balises (`body`, `kbd`, `img`…) et l'intérieur des SVG
+  (`#ar-etoiles`, `.menu__sparkles > path`).
 
 ## Dépendances
 

@@ -109,24 +109,29 @@ function target3D(get, { w = 640, h = 480 } = {}){
 
 /* ---- Visuels d'attente pour les projets sans média ---- */
 const ICONS = {
-  Photo:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="13" width="38" height="27" rx="5"/><path d="M17 13l3-5h8l3 5"/><circle cx="24" cy="26" r="7.5"/></svg>',
-  'Vidéo':'<svg viewBox="0 0 48 48" fill="currentColor"><path d="M17 12v24l20-12z"/></svg>',
-  Motion:'<svg viewBox="0 0 240 120"><circle class="a" cx="60" cy="70" r="22" fill="currentColor"/><rect class="b" x="108" y="38" width="44" height="44" rx="6" fill="none" stroke="currentColor" stroke-width="6"/><circle class="c" cx="200" cy="60" r="10" fill="#FFE36E"/></svg>',
-  '2D':'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"><path d="M34 8l6 6-22 22-8 2 2-8z"/></svg>',
-  '3D':'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"><path d="M24 6l16 9v18l-16 9-16-9V15z"/><path d="M8 15l16 9 16-9M24 24v18"/></svg>'
+  Photo:'<svg class="placeholder__icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="13" width="38" height="27" rx="5"/><path d="M17 13l3-5h8l3 5"/><circle cx="24" cy="26" r="7.5"/></svg>',
+  'Vidéo':'<svg class="placeholder__icon" viewBox="0 0 48 48" fill="currentColor"><path d="M17 12v24l20-12z"/></svg>',
+  Motion:'<svg class="placeholder__icon" viewBox="0 0 240 120"><circle class="placeholder__shape placeholder__shape--a" cx="60" cy="70" r="22" fill="currentColor"/><rect class="placeholder__shape placeholder__shape--b" x="108" y="38" width="44" height="44" rx="6" fill="none" stroke="currentColor" stroke-width="6"/><circle class="placeholder__shape placeholder__shape--c" cx="200" cy="60" r="10" fill="#FFE36E"/></svg>',
+  '2D':'<svg class="placeholder__icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"><path d="M34 8l6 6-22 22-8 2 2-8z"/></svg>',
+  '3D':'<svg class="placeholder__icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"><path d="M24 6l16 9v18l-16 9-16-9V15z"/><path d="M8 15l16 9 16-9M24 24v18"/></svg>'
 };
 const ATTENTE = { Photo:'Photos à venir', 'Vidéo':'Vidéo à venir', Motion:'Animation à venir', '2D':'Image à venir', '3D':'Rendu à venir' };
-function placeholder(p){
+// compact : version réduite (icône seule) pour les petites vignettes du journal
+function placeholder(p, compact = false){
   // En <span> : ce visuel peut se trouver dans un <button>, qui n'accepte pas de <div>
-  const d = document.createElement('span'); d.className = 'ph ' + (p.cat === 'Motion' ? 'motion' : '');
+  const d = document.createElement('span');
+  d.className = 'placeholder' + (p.cat === 'Motion' ? ' placeholder--motion' : '') + (compact ? ' placeholder--compact' : '');
   d.innerHTML = `<span>${ICONS[p.cat]}<span>${ATTENTE[p.cat]}</span></span>`; return d;
 }
 const firstImg = p => p.img || (p.images && p.images[0]) || p.poster || '';
 
-// Le bon visuel pour un projet : 3D vivante, image ou visuel d'attente
-function mediaFor(p, o){
-  if(is3D(p) && GL_OK){ pivotFor(p); return target3D(() => p.id, o); }
+// Le bon visuel pour un projet (dans un bloc .media) : 3D vivante, image ou visuel d'attente
+function mediaFor(p, o = {}){
+  if(is3D(p) && GL_OK){ pivotFor(p); const c = target3D(() => p.id, o); c.className = 'media__canvas'; return c; }
   const src = firstImg(p);
-  if(src){ const i = document.createElement('img'); i.src = src; i.alt = ''; i.loading = 'lazy'; if(p.rond) i.className = 'rond'; return i; }
-  return placeholder(p);
+  if(src){
+    const i = document.createElement('img'); i.src = src; i.alt = ''; i.loading = 'lazy';
+    i.className = 'media__img' + (p.rond ? ' media__img--round' : ''); return i;
+  }
+  return placeholder(p, o.compact);
 }

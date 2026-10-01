@@ -18,35 +18,26 @@
 
 <!-- HUD : barre du haut commune -->
 <header class="hud">
-  <a class="btn back" href="index.html" aria-label="Retour au menu"><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 18l-6-6 6-6"/></svg>Menu</a>
-  <a class="brand" href="index.html" aria-label="Menu principal"><img src="assets/logo.svg" alt=""><span>Loutsyam</span></a>
-  <span class="crumb">Menu / <b>Compétences</b></span>
-  <div class="hud-right">
-    <button class="icon-btn" id="achBtn" aria-label="Succès"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg><span class="badge" id="achCount">0</span></button>
-    <button class="icon-btn" id="soundBtn" aria-pressed="false" aria-label="Son de l'interface"><svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg><svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M22 9l-6 6M16 9l6 6"/></svg></button>
+  <a class="btn hud__back" href="index.html" aria-label="Retour au menu"><svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 18l-6-6 6-6"/></svg>Menu</a>
+  <a class="hud__brand" href="index.html" aria-label="Menu principal"><img class="hud__logo" src="assets/logo.svg" alt=""><span>Loutsyam</span></a>
+  <span class="crumb">Menu / <b class="crumb__current">Compétences</b></span>
+  <div class="hud__actions">
+    <button class="icon-btn" id="soundBtn" aria-pressed="false" aria-label="Son de l'interface"><svg class="icon-btn__icon icon-btn__icon--on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg><svg class="icon-btn__icon icon-btn__icon--off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M22 9l-6 6M16 9l6 6"/></svg></button>
   </div>
 </header>
 
 <main>
   <section class="screen">
-    <div class="inner">
-      <div class="scr-head"><h1 tabindex="-1">Compétences<small>Mon arbre de talents, discipline par discipline</small></h1></div>
+    <div class="screen__inner">
+      <div class="screen__head"><h1 class="screen__title" tabindex="-1">Compétences<small class="screen__subtitle">Mon arbre de talents, discipline par discipline</small></h1></div>
       <div class="tree" id="tree"></div>
     </div>
   </section>
 </main>
 
-<!-- Interface commune : rappel des touches, succès, messages -->
+<!-- Interface commune : rappel des touches, messages -->
 <div class="prompts" id="prompts" aria-hidden="true"></div>
-<div class="toasts" id="toasts" aria-live="polite"></div>
 <div class="toast" id="toast" role="status"></div>
-<dialog class="achs" id="achs" aria-labelledby="achsT">
-  <div class="panel box">
-    <p class="ptitle" id="achsT">Succès</p>
-    <ul id="achList"></ul>
-    <button class="btn" id="achsClose">Fermer</button>
-  </div>
-</dialog>
 
 <script src="js/data.js"></script>
 <script src="js/core.js"></script>
