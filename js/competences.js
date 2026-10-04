@@ -1,12 +1,41 @@
 /* =====================================================================
-   PAGE COMPÉTENCES : arbre de talents
+   PAGE COMPÉTENCES : CV au centre, compétences techniques et langues autour
    ===================================================================== */
-$('tree').innerHTML = COMPETENCES.map(c => {
+
+/* Compétences techniques : un bloc par logiciel, avec un lien vers les projets de sa discipline */
+$('techList').innerHTML = COMPETENCES.map(c => {
   const n = PROJETS.filter(p => p.cat === c.cat).length;
-  return `<div class="panel talent">
-    <div class="talent__head"><h2 class="talent__title">${esc(c.nom)}</h2></div>
-    <p class="talent__tool">${esc(c.outil)} · ${n} projet${n > 1 ? 's' : ''}</p>
-    <ul class="talent__nodes">${c.items.map(x => `<li class="talent__node">${esc(x)}</li>`).join('')}</ul>
-    <a class="btn talent__link" href="projets.html?cat=${encodeURIComponent(c.cat)}">Voir les projets</a>
-  </div>`;
+  return `<article class="tech">
+    <h3 class="tech__name">${esc(c.outil || tr(c, 'nom'))}</h3>
+    <p class="tech__meta">${esc(tr(c, 'nom'))} · <a class="tech__link" href="projets.html?cat=${encodeURIComponent(c.cat)}">${n} ${t(n > 1 ? 'projets' : 'projet')}</a></p>
+    <ul class="tech__items">${(tr(c, 'items') || []).map(x => `<li class="tech__item">${esc(x)}</li>`).join('')}</ul>
+  </article>`;
+}).join('');
+
+/* CV : aperçu cliquable et boutons, ou un emplacement vide tant qu'il n'est pas ajouté.
+   fichierEn / apercuEn : un CV en anglais, montré quand le site est en anglais */
+const cv = typeof CV === 'undefined' ? {} : CV;
+const cvFichier = tr(cv, 'fichier'), cvApercu = cvFichier === cv.fichierEn ? tr(cv, 'apercu') : cv.apercu;
+if(cvFichier){
+  const sheet = cvApercu
+    ? `<img class="cv__img" src="${esc(cvApercu)}" alt="${t('Aperçu du CV de Loutsyam Sanchez-Perrault')}">`
+    : '<span class="cv__placeholder">CV<small class="cv__hint">PDF</small></span>';
+  $('cvBody').innerHTML = `<a class="cv__sheet" href="${esc(cvFichier)}" target="_blank" rel="noopener" aria-label="${t('Ouvrir le CV dans un nouvel onglet')}">${sheet}</a>
+    <div class="cv__actions">
+      <a class="btn" href="${esc(cvFichier)}" target="_blank" rel="noopener">${t('Ouvrir')}</a>
+      <a class="btn cv__download" href="${esc(cvFichier)}" download>${t('Télécharger le CV')}</a>
+    </div>`;
+} else {
+  $('cvBody').innerHTML = `<div class="cv__sheet cv__sheet--empty"><span class="cv__placeholder">CV<small class="cv__hint">${t('bientôt disponible')}</small></span></div>`;
+}
+
+/* Langues : niveau en toutes lettres et jauge de 5 points */
+const langues = typeof LANGUES === 'undefined' ? [] : LANGUES;
+$('langList').innerHTML = langues.map(l => {
+  const pts = Math.max(0, Math.min(5, Math.round(+l.points || 0)));
+  return `<li class="langs__item">
+    <span class="langs__name">${esc(tr(l, 'nom'))}</span>
+    <span class="langs__level">${esc(tr(l, 'niveau'))}</span>
+    <span class="langs__gauge" role="img" aria-label="${t('Niveau')} ${pts} ${t('sur')} 5">${[1, 2, 3, 4, 5].map(i => `<span class="langs__pip${i <= pts ? ' langs__pip--on' : ''}"></span>`).join('')}</span>
+  </li>`;
 }).join('');

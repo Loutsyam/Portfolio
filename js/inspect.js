@@ -12,27 +12,33 @@ function setMode(m){
   if(V) V.R.setAnimationLoop(m === '3d' && pm.open ? V.loop : null);
 }
 
-function openProject(p, list){
+function openProject(p, list, fromHistory = false){
   navList = list && list.length ? list : PROJETS;
   const i = navList.indexOf(p), n = navList.length;
   $('flat').querySelector('video')?.pause();
   const cadre = CADRE[p.cadre];                        // « Projet universitaire », « Projet perso » ou rien
-  $('pmCadre').hidden = !cadre; $('pmCadre').textContent = cadre ? 'Projet ' + cadre.toLowerCase() : '';
+  $('pmCadre').hidden = !cadre; $('pmCadre').textContent = cadre ? t('Projet ' + (p.cadre === 'perso' ? 'perso' : 'universitaire')) : '';
   $('pmCadre').className = 'inspect__cadre' + (cadre ? ' inspect__cadre--' + p.cadre : '');
-  $('pmCrumb').innerHTML = `Projets / <b class="crumb__current">${p.cat === '3D' ? 'Inspection' : 'Projet'}</b>`;
-  $('pmTitle').textContent = p.titre; $('pmKind').textContent = DISCIPLINES[p.cat]; $('pmYear').textContent = p.annee;
-  $('pmTools').textContent = p.outils; $('pmTags').textContent = p.tags; $('pmDesc').textContent = p.desc;
+  $('pmCrumb').textContent = tr(p, 'titre');
+  $('pmTitle').textContent = tr(p, 'titre'); $('pmKind').textContent = t(DISCIPLINES[p.cat]); $('pmYear').textContent = p.annee;
+  $('pmTools').textContent = p.outils; $('pmTags').textContent = tr(p, 'tags'); $('pmDesc').textContent = tr(p, 'desc');
   const pp = navList[(i - 1 + n) % n], np = navList[(i + 1) % n];
-  $('pmPrevT').textContent = pp.titre; $('pmNextT').textContent = np.titre;
+  $('pmPrevT').textContent = tr(pp, 'titre'); $('pmNextT').textContent = tr(np, 'titre');
   $('pmPrev').onclick = () => { blip('move'); openProject(pp, navList); };
   $('pmNext').onclick = () => { blip('move'); openProject(np, navList); };
   pm.dataset.hand = '0';
-  if(!pm.open){ pm.showModal(); TH.paused = true; }
+  // L'adresse suit le projet ouvert (projets.html?projet=…) : le bouton Retour du navigateur ferme la fiche
+  const url = new URL(location); url.searchParams.set('projet', p.id);
+  if(!pm.open){
+    if(!fromHistory) history.pushState({ projet:p.id }, '', url);
+    pushed = true; pm.showModal(); TH.paused = true;
+  }
+  else history.replaceState(history.state, '', url);
   const useCircle = p.cat === '3D';
   $('circleWrap').hidden = !useCircle; $('flatWrap').hidden = useCircle;
   if(useCircle){
     circle.classList.remove('viewer__circle--touched');
-    if(is3D(p)) load3D(p); else { circleImg.src = p.img || ''; circleImg.alt = p.titre; setMode('image'); }
+    if(is3D(p)) load3D(p); else { circleImg.src = p.img || ''; circleImg.alt = tr(p, 'titre'); setMode('image'); }
   } else { setMode('flat'); fillFlat(p); }
   pm.querySelector('.inspect__body').scrollTop = 0;
 }
@@ -46,7 +52,7 @@ function fillFlat(p){
   }
   const imgs = p.images && p.images.length ? p.images : (p.img ? [p.img] : []);
   if(!imgs.length){ f.classList.add('flat--animated'); f.appendChild(placeholder(p)); return; }
-  const big = document.createElement('img'); big.className = 'flat__media'; big.src = imgs[0]; big.alt = p.titre; f.appendChild(big);
+  const big = document.createElement('img'); big.className = 'flat__media'; big.src = imgs[0]; big.alt = tr(p, 'titre'); f.appendChild(big);
   if(imgs.length > 1) imgs.forEach((s, k) => {
     const b = document.createElement('button'); b.className = 'gallery__thumb';
     b.setAttribute('aria-label', 'Image ' + (k + 1)); b.setAttribute('aria-current', String(k === 0));
@@ -57,9 +63,18 @@ function fillFlat(p){
 }
 
 $('pmClose').onclick = () => pm.close();
+$('pmCrumbBack').onclick = e => { e.preventDefault(); pm.close(); };
+let pushed = false;          // la fiche a ajouté une étape à l'historique du navigateur
 pm.addEventListener('close', () => {
   TH.paused = false; if(V) V.R.setAnimationLoop(null);
   $('flat').querySelector('video')?.pause(); blip('back');
+  if(pushed){ pushed = false; history.back(); }                 // revient à la grille dans l'historique
+  else{ const url = new URL(location); url.searchParams.delete('projet'); history.replaceState(null, '', url); }
+});
+// Bouton Retour du navigateur : ferme la fiche ouverte (ou rouvre celle vers laquelle on avance)
+addEventListener('popstate', e => {
+  if(pm.open){ pushed = false; pm.close(); }
+  else if(e.state?.projet && byId[e.state.projet]) openProject(byId[e.state.projet], navList, true);
 });
 pm.addEventListener('keydown', e => {
   if(e.target.tagName === 'INPUT' || e.target.tagName === 'VIDEO') return;
@@ -97,9 +112,9 @@ function frame3D(){
   V.cam.position.set(c.x + d * .6, c.y + d * .3, c.z + d * .75); V.C.target.copy(c); V.C.update();
 }
 function load3D(p){
-  if(!GL_OK){ toast('La 3D n’est pas disponible sur ce navigateur'); return; }
+  if(!GL_OK){ toast(t('La 3D n’est pas disponible sur ce navigateur')); return; }
   if(!V) initV();
-  if(p.glb) return new THREE.GLTFLoader().load(p.glb, g => setModel(g.scene), undefined, () => toast('Le modèle n’a pas pu être chargé'));
+  if(p.glb) return new THREE.GLTFLoader().load(p.glb, g => setModel(g.scene), undefined, () => toast(t('Le modèle n’a pas pu être chargé')));
   const obj = DEMOS[p.demo](+$('poseRange').value / 100); setModel(obj);
   if(p.demo === 'main'){ pm.dataset.hand = '1'; V.hand = obj.userData.hand; }
 }

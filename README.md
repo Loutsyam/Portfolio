@@ -8,7 +8,7 @@ Portfolio façon interface de jeu vidéo : écran titre (l'arche), menu principa
 index.html          Écran titre + menu principal
 projets.html        Projets (inventaire / journal) + fenêtre d'inspection
 profil.html         Fiche de personnage
-competences.html    Arbre de talents
+competences.html    CV, compétences techniques et langues
 cinematique.html    Showreel
 influences.html     Collection d'influences
 contact.html        Multijoueur (contact)
@@ -17,6 +17,7 @@ mentions-legales.html Mentions légales et données personnelles
 css/style.css       Styles communs à toutes les pages
 
 js/data.js          TON CONTENU : projets, profil, compétences, liens (le fichier à modifier)
+js/i18n.js          Langue du site (français / anglais) : traductions de l'interface
 js/core.js          Commun à toutes les pages : HUD, sons, raccourcis clavier
 js/music.js         Musique de fond originale (harpe et orchestre), jouée en direct par le navigateur
 js/hand.js          Main 3D procédurale (modèle de démo du projet « Main, étude »)
@@ -76,6 +77,7 @@ Tout se passe dans `js/data.js`, dans la liste `PROJETS` :
 
 - `cat` : `3D`, `2D`, `Photo`, `Vidéo` ou `Motion`
 - `cadre` : `universitaire` ou `perso` (affiche une étiquette sur la carte), ou vide pour ne rien afficher
+- versions anglaises : `titreEn`, `tagsEn`, `descEn` (vides, le français s'affiche)
 - médias :
   - `img: 'assets/img/mon-image.jpg'` pour une image
   - `images: ['assets/img/a.jpg', 'assets/img/b.jpg']` pour une galerie photo
@@ -84,6 +86,8 @@ Tout se passe dans `js/data.js`, dans la liste `PROJETS` :
 
 Pour ton showreel : `SHOWREEL.video` dans le même fichier.
 Pour ton autoportrait 3D du menu : `PROFIL.avatar` (un `.glb`).
+Pour ton CV : `CV.fichier` (le `.pdf`, dans `assets/doc`) et `CV.apercu` (une image de la première page).
+Pour tes langues : la liste `LANGUES` (niveau en toutes lettres et `points` de 1 à 5).
 
 ## Conventions CSS (BEM)
 
@@ -92,7 +96,7 @@ Les classes suivent la méthode BEM : `.bloc`, `.bloc__element`, `.bloc--modific
 - Un bloc est un composant autonome : `.project-card`, `.panel`, `.inspect`, `.menu`…
 - Un élément n'existe que dans son bloc : `.project-card__title`, `.menu__link`.
 - Un modificateur est une variante ou un état : `.project-card--perso`, `.toast--visible`.
-- On style toujours une classe, jamais une balise dans un bloc (`.talent__title`, pas `.talent h2`).
+- On style toujours une classe, jamais une balise dans un bloc (`.tech__name`, pas `.tech h3`).
 - Les états d'accessibilité (`aria-pressed`, `aria-current`) et les `data-*` pilotés par le JS
   (`data-mode`, `data-hand`) servent directement d'états, sans classe en double.
 - Exceptions assumées : les styles de base des balises (`body`, `kbd`, `img`…) et l'intérieur des SVG

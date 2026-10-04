@@ -1,14 +1,17 @@
 /* =====================================================================
    PAGE PROFIL : fiche de personnage
    ===================================================================== */
-$('pCls').textContent = PROFIL.classe;
-$('pPseudo').textContent = 'Pseudo : ' + PROFIL.pseudo;
+$('pCls').textContent = tr(PROFIL, 'classe');
+$('pPseudo').textContent = t('Pseudo : ') + PROFIL.pseudo;
 $('pComp').textContent = PROFIL.compagnon;
 
-(PROFIL.histoire || []).forEach(t => {
-  const p = document.createElement('p'); p.className = 'bio__text'; p.textContent = t; p.lang = PROFIL.histoireLangue || 'fr';
+// Histoire dans la langue du site (en français si la version anglaise n'est pas écrite)
+const histoire = tr(PROFIL, 'histoire') || [];
+const histoireLang = LANG === 'en' && histoire === PROFIL.histoireEn ? 'en' : 'fr';
+histoire.forEach(x => {
+  const p = document.createElement('p'); p.className = 'bio__text'; p.textContent = x; p.lang = histoireLang;
   $('pBio').appendChild(p);
 });
 
-$('pOrig').innerHTML = PROFIL.origines.map(t => `<span class="tags__item">${esc(t)}</span>`).join('');
-$('pGear').innerHTML = PROFIL.equipement.map(t => `<span class="slots__item">${esc(t)}</span>`).join('');
+$('pLove').innerHTML = (tr(PROFIL, 'passions') || []).map(x => `<span class="tags__item">${esc(x)}</span>`).join('');
+$('pGear').innerHTML = (PROFIL.equipement || []).map(x => `<span class="slots__item">${esc(x)}</span>`).join('');

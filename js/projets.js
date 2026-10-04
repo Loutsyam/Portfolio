@@ -6,7 +6,7 @@ const sorted = [...PROJETS].sort((a, b) => b.annee - a.annee);
 // Modificateur BEM et texte de l'étiquette de cadre (rien si le cadre n'est pas précisé)
 const cadreMod = (bloc, p) => CADRE[p.cadre] ? ` ${bloc}--${p.cadre}` : '';
 const cadreTxt = p => CADRE[p.cadre] || '';
-const TABS = { Tout:'Tout', ...DISCIPLINES };
+const TABS = { Tout:t('Tout'), ...Object.fromEntries(Object.entries(DISCIPLINES).map(([k, v]) => [k, t(v)])) };
 const urlCat = new URLSearchParams(location.search).get('cat');   // projets.html?cat=3D
 let filter = TABS[urlCat] ? urlCat : 'Tout', view = 'inv';
 
@@ -44,8 +44,8 @@ function cardEl(p){
   if(cardCache.has(p.id)) return cardCache.get(p.id);
   const b = document.createElement('button'); b.className = 'project-card' + cadreMod('project-card', p);
   const badge = cadreTxt(p) ? `<span class="project-card__badge">${cadreTxt(p)}</span>` : '';
-  b.innerHTML = `<span class="project-card__frame"><span class="media">${badge}</span><span class="project-card__head"><b class="project-card__title"></b><span class="project-card__year">${p.annee}</span></span><span class="project-card__type">${DISCIPLINES[p.cat]}</span></span>`;
-  b.querySelector('.project-card__title').textContent = p.titre;
+  b.innerHTML = `<span class="project-card__frame"><span class="media">${badge}</span><span class="project-card__head"><b class="project-card__title"></b><span class="project-card__year">${p.annee}</span></span><span class="project-card__type">${t(DISCIPLINES[p.cat])}</span></span>`;
+  b.querySelector('.project-card__title').textContent = tr(p, 'titre');
   b.querySelector('.media').prepend(mediaFor(p));
   b.onpointerenter = () => { TH.hover = p.id; }; b.onpointerleave = () => { TH.hover = null; }; b.onfocus = () => { TH.hover = p.id; };
   b.onclick = () => { blip('ok'); openProject(p, visibleProjects()); };
@@ -54,8 +54,8 @@ function cardEl(p){
 function rowEl(p){
   if(rowCache.has(p.id)) return rowCache.get(p.id);
   const b = document.createElement('button'); b.className = 'project-row' + cadreMod('project-row', p);
-  b.innerHTML = `<span class="media project-row__media"></span><span><b class="project-row__title"></b><small class="project-row__meta">${DISCIPLINES[p.cat]} · ${esc(p.outils)}</small></span><span class="project-row__cadre">${cadreTxt(p)}</span><span class="project-row__year">${p.annee}</span>`;
-  b.querySelector('.project-row__title').textContent = p.titre;
+  b.innerHTML = `<span class="media project-row__media"></span><span><b class="project-row__title"></b><small class="project-row__meta">${t(DISCIPLINES[p.cat])} · ${esc(p.outils)}</small></span><span class="project-row__cadre">${cadreTxt(p)}</span><span class="project-row__year">${p.annee}</span>`;
+  b.querySelector('.project-row__title').textContent = tr(p, 'titre');
   b.querySelector('.media').appendChild(mediaFor(p, { w:160, h:160, compact:true }));
   b.onclick = () => { blip('ok'); openProject(p, visibleProjects()); };
   rowCache.set(p.id, b); return b;
@@ -77,3 +77,7 @@ addEventListener('keydown', e => {
 
 setFilter(filter);
 setView('inv');
+
+// Lien direct vers un projet (projets.html?projet=amour) : la fiche s'ouvre, la fermer laisse sur la grille
+const urlProjet = byId[new URLSearchParams(location.search).get('projet')];
+if(urlProjet){ openProject(urlProjet, visibleProjects(), true); pushed = false; }

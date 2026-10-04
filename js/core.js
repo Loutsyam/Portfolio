@@ -9,17 +9,17 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' })[c]);
 const byId = Object.fromEntries(PROJETS.map(p => [p.id, p]));
 // Cadre d'un projet : étiquette affichée sur les cartes et dans la fiche (vide = pas d'étiquette)
-const CADRE = { universitaire:'Universitaire', perso:'Perso' };
+const CADRE = { universitaire:t('Universitaire'), perso:t('Perso') };
 const PAGE = document.body.dataset.screen;            // menu, projets, profil...
 
 // Les six écrans du menu, utilisés par le menu et par la barre d'exploration
 const MENU = [
-  { id:'projets',     href:'projets.html',      lb:'Projets',     ds:'Mes réalisations' },
-  { id:'profil',      href:'profil.html',      lb:'Profil',      ds:'Qui je suis' },
-  { id:'competences', href:'competences.html', lb:'Compétences', ds:'Ce que je sais faire' },
-  { id:'cinematique', href:'cinematique.html', lb:'Cinématique', ds:'Mon showreel' },
-  { id:'influences',  href:'influences.html',  lb:'Influences',  ds:'Ce qui m’inspire' },
-  { id:'contact',     href:'contact.html',     lb:'Multijoueur', ds:'Me contacter' }
+  { id:'projets',     href:'projets.html',     lb:t('Projets'),     ds:t('Mes réalisations') },
+  { id:'profil',      href:'profil.html',      lb:t('Profil'),      ds:t('Qui je suis') },
+  { id:'competences', href:'competences.html', lb:t('Compétences'), ds:t('Ce que je sais faire') },
+  { id:'cinematique', href:'cinematique.html', lb:t('Cinématique'), ds:t('Mon showreel') },
+  { id:'influences',  href:'influences.html',  lb:t('Influences'),  ds:t('Ce qui m’inspire') },
+  { id:'contact',     href:'contact.html',     lb:t('Multijoueur'), ds:t('Me contacter') }
 ];
 
 /* ---- Stockage local sans risque ---- */
@@ -64,18 +64,28 @@ soundBtn.onclick = () => {
   if(!(soundOn && typeof music !== 'undefined' && music.blocked)){ soundOn = !soundOn; store.set('lsp-sound', soundOn); }
   soundBtn.setAttribute('aria-pressed', String(soundOn));
   if(typeof music !== 'undefined') music.set(soundOn);
-  blip('ok'); toast(soundOn ? 'Son activé' : 'Son coupé');
+  blip('ok'); toast(t(soundOn ? 'Son activé' : 'Son coupé'));
 };
 
 // Anciennes données du système de succès (retiré) : on les efface chez les visiteurs
 try{ localStorage.removeItem('lsp-ach'); localStorage.removeItem('lsp-visited'); }catch(e){}
 
 /* ---- Barre des commandes (rappel des touches) ---- */
+const prompt = (keys, label) => `<span class="prompts__item">${keys.map(k => `<kbd>${t(k)}</kbd>`).join('')} ${t(label)}</span>`;
 const PROMPTS = {
-  menu:   '<span class="prompts__item"><kbd>↑</kbd><kbd>↓</kbd> Naviguer</span><span class="prompts__item"><kbd>Entrée</kbd> Choisir</span>',
-  projets:'<span class="prompts__item"><kbd>Q</kbd><kbd>E</kbd> Onglets</span><span class="prompts__item"><kbd>Tab</kbd> Parcourir</span><span class="prompts__item"><kbd>Entrée</kbd> Inspecter</span><span class="prompts__item"><kbd>Échap</kbd> Menu</span>'
+  menu:   prompt(['↑', '↓'], 'Naviguer') + prompt(['Entrée'], 'Choisir'),
+  projets:prompt(['Q', 'E'], 'Onglets') + prompt(['Tab'], 'Parcourir') + prompt(['Entrée'], 'Inspecter') + prompt(['Échap'], 'Menu')
 };
-$('prompts').innerHTML = PROMPTS[PAGE] || '<span class="prompts__item"><kbd>Échap</kbd> Retour au menu</span>';
+$('prompts').innerHTML = PROMPTS[PAGE] || prompt(['Échap'], 'Retour au menu');
+
+/* ---- Bouton de langue (barre du haut) : recharge la page dans l'autre langue ---- */
+const langBtn = document.createElement('button');
+langBtn.className = 'icon-btn icon-btn--lang';
+langBtn.textContent = LANG === 'en' ? 'FR' : 'EN';
+langBtn.lang = LANG === 'en' ? 'fr' : 'en';
+langBtn.setAttribute('aria-label', LANG === 'en' ? 'Passer le site en français' : 'Switch the site to English');
+langBtn.onclick = () => { store.set('lsp-lang', LANG === 'en' ? 'fr' : 'en'); location.reload(); };
+document.querySelector('.hud__actions')?.prepend(langBtn);
 
 /* ---- Échap : retour au menu (sauf si une fenêtre est ouverte) ---- */
 addEventListener('keydown', e => {

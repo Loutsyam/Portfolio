@@ -70,7 +70,7 @@ if(!document.getElementById('intro')) items[0].focus({ preventScroll:true });
    Le modèle vient de PROFIL.avatar (.glb), cadré en plan rapproché.
    Sans modèle, une silhouette l'attend. */
 $('plateName').textContent = PROFIL.pseudo;
-$('plateClass').textContent = PROFIL.classe;
+$('plateClass').textContent = tr(PROFIL, 'classe');
 $('plateCount').textContent = PROJETS.length;
 $('plateNote').hidden = !!PROFIL.avatar;
 if(!GL_OK) $('avatarStage').hidden = true;

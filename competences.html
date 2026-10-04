@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Compétences · Loutsyam Sanchez-Perrault</title>
-<meta name="description" content="Les compétences de Loutsyam.">
+<meta name="description" content="Le CV, les compétences techniques et les langues de Loutsyam Sanchez-Perrault.">
 <meta name="theme-color" content="#1b0b20">
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -29,8 +29,21 @@
 <main>
   <section class="screen">
     <div class="screen__inner">
-      <div class="screen__head"><h1 class="screen__title" tabindex="-1">Compétences<small class="screen__subtitle">Mon arbre de talents, discipline par discipline</small></h1></div>
-      <div class="tree" id="tree"></div>
+      <div class="screen__head"><h1 class="screen__title" tabindex="-1">Compétences<small class="screen__subtitle">Mon CV, mes outils et mes langues</small></h1></div>
+      <div class="skills">
+        <section class="panel panel--box skills__tech" aria-labelledby="techTitle">
+          <h2 class="panel__title" id="techTitle">Compétences techniques</h2>
+          <div class="tech-list" id="techList"></div>
+        </section>
+        <section class="panel panel--box cv" aria-labelledby="cvTitle">
+          <h2 class="panel__title" id="cvTitle">Mon CV</h2>
+          <div class="cv__body" id="cvBody"></div>
+        </section>
+        <section class="panel panel--box skills__langs" aria-labelledby="langTitle">
+          <h2 class="panel__title" id="langTitle">Langues</h2>
+          <ul class="langs" id="langList"></ul>
+        </section>
+      </div>
     </div>
   </section>
 </main>
@@ -40,6 +53,7 @@
 <div class="toast" id="toast" role="status"></div>
 
 <script src="js/data.js"></script>
+<script src="js/i18n.js"></script>
 <script src="js/core.js"></script>
 <script src="js/music.js"></script>
 <script src="js/competences.js"></script>

@@ -124,7 +124,7 @@ function placeholder(p, compact = false){
   // En <span> : ce visuel peut se trouver dans un <button>, qui n'accepte pas de <div>
   const d = document.createElement('span');
   d.className = 'placeholder' + (p.cat === 'Motion' ? ' placeholder--motion' : '') + (compact ? ' placeholder--compact' : '');
-  d.innerHTML = `<span>${ICONS[p.cat]}<span>${ATTENTE[p.cat]}</span></span>`; return d;
+  d.innerHTML = `<span>${ICONS[p.cat]}<span>${t(ATTENTE[p.cat])}</span></span>`; return d;
 }
 const firstImg = p => p.img || (p.images && p.images[0]) || p.poster || '';
 

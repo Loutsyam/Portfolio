@@ -15,7 +15,10 @@
 <body data-screen="projets">
 <!-- Fenêtre d'inspection d'un projet -->
 <dialog class="inspect" id="pm" aria-labelledby="pmTitle">
-  <div class="inspect__top"><span class="crumb" id="pmCrumb"></span><button class="btn" id="pmClose">Fermer <kbd>Échap</kbd></button></div>
+  <div class="inspect__top">
+    <button class="btn" id="pmClose" aria-label="Retour aux projets"><svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 18l-6-6 6-6"/></svg>Projets</button>
+    <span class="crumb"><a class="crumb__link" href="index.html">Menu</a> / <a class="crumb__link" href="projets.html" id="pmCrumbBack">Projets</a> / <b class="crumb__current" id="pmCrumb"></b></span>
+  </div>
   <div class="inspect__body">
     <div class="inspect__stage">
       <div class="viewer" id="circleWrap">
@@ -86,6 +89,7 @@
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/environments/RoomEnvironment.js"></script>
 <script src="js/hand.js"></script>
 <script src="js/data.js"></script>
+<script src="js/i18n.js"></script>
 <script src="js/core.js"></script>
 <script src="js/music.js"></script>
 <script src="js/three-kit.js"></script>
