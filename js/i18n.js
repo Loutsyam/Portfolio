@@ -6,7 +6,7 @@
    - translatePage() traduit les textes et attributs déjà présents dans la page.
    Choix retenu dans le navigateur ; sinon, anglais si le navigateur n'est pas en français.
    ===================================================================== */
-const LANG = (() => {
+export const LANG = (() => {
   try{ const s = JSON.parse(localStorage.getItem('lsp-lang')); if(s === 'fr' || s === 'en') return s; }catch(e){}
   return /^fr\b/i.test(navigator.language || 'fr') ? 'fr' : 'en';
 })();
@@ -189,9 +189,9 @@ const EN = {
   'octobre 2026':', 2026'
 };
 
-const t = s => LANG === 'en' && EN[s] != null ? EN[s] : s;
+export const t = s => LANG === 'en' && EN[s] != null ? EN[s] : s;
 // Contenu de data.js : la version anglaise (champ « …En ») si elle existe, sinon le français
-const tr = (o, k) => {
+export const tr = (o, k) => {
   const en = o && o[k + 'En'];
   return LANG === 'en' && en && (!Array.isArray(en) || en.length) ? en : o[k];
 };

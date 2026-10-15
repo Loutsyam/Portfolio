@@ -1,6 +1,11 @@
 /* =====================================================================
    PAGE CINÉMATIQUE : le showreel
    ===================================================================== */
+import { $, byId } from './core.js';
+import './music.js';
+import { PROJETS, SHOWREEL } from './contenu.js';
+import { t } from './i18n.js';
+import { GL_OK, is3D, pivotFor, target3D } from './three-kit.js';
 (function(){
   const f = $('reelFrame');
   if(SHOWREEL.video){

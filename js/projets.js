@@ -1,6 +1,12 @@
 /* =====================================================================
    PAGE PROJETS : inventaire (grille) et journal (liste)
    ===================================================================== */
+import { $, esc, byId, CADRE, blip } from './core.js';
+import './music.js';
+import { PROJETS, DISCIPLINES } from './contenu.js';
+import { t, tr } from './i18n.js';
+import { TH, mediaFor } from './three-kit.js';
+import { openProject, openFromUrl } from './inspect.js';
 // Du plus récent au plus ancien ; à année égale, l'ordre de data.js est conservé
 const sorted = [...PROJETS].sort((a, b) => b.annee - a.annee);
 // Modificateur BEM et texte de l'étiquette de cadre (rien si le cadre n'est pas précisé)
@@ -80,4 +86,4 @@ setView('inv');
 
 // Lien direct vers un projet (projets.html?projet=amour) : la fiche s'ouvre, la fermer laisse sur la grille
 const urlProjet = byId[new URLSearchParams(location.search).get('projet')];
-if(urlProjet){ openProject(urlProjet, visibleProjects(), true); pushed = false; }
+if(urlProjet) openFromUrl(urlProjet, visibleProjects());

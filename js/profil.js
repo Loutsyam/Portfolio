@@ -1,6 +1,10 @@
 /* =====================================================================
    PAGE PROFIL : fiche de personnage
    ===================================================================== */
+import { $, esc } from './core.js';
+import './music.js';
+import { PROFIL } from './contenu.js';
+import { LANG, t, tr } from './i18n.js';
 $('pCls').textContent = tr(PROFIL, 'classe');
 $('pPseudo').textContent = t('Pseudo : ') + PROFIL.pseudo;
 $('pComp').textContent = PROFIL.compagnon;

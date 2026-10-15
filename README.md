@@ -17,10 +17,12 @@ mentions-legales.html Mentions légales et données personnelles
 css/style.css       Styles communs à toutes les pages
 
 js/data.js          TON CONTENU : projets, profil, compétences, liens (le fichier à modifier)
+js/contenu.js       Passerelle : rend le contenu de data.js importable par les modules
 js/i18n.js          Langue du site (français / anglais) : traductions de l'interface
 js/core.js          Commun à toutes les pages : HUD, sons, raccourcis clavier
 js/music.js         Musique de fond originale (harpe et orchestre), jouée en direct par le navigateur
 js/hand.js          Main 3D procédurale (modèle de démo du projet « Main, étude »)
+js/three-load.js    Chargement de three.js (le site reste utilisable sans 3D si le CDN ne répond pas)
 js/three-kit.js     Outils 3D partagés : lumières, modèles de démo, vignettes 3D
 js/menu.js          Écran titre + menu + présentation du personnage (index.html)
 js/projets.js       Page Projets
@@ -47,6 +49,12 @@ python -m http.server
 ```
 
 puis va sur http://localhost:8000. Un serveur est nécessaire pour charger tes fichiers `.glb` et `.mp4`.
+
+## Organisation du JavaScript
+
+Chaque page charge `js/data.js` (script classique, réécrit par l'espace admin), puis un seul module ES
+(`<script type="module">`) qui importe ce dont il a besoin avec `import` / `export`.
+Les modules ne fonctionnent pas en ouvrant le fichier par double-clic : il faut un serveur local (voir ci-dessus).
 
 ## Mise en ligne (GitHub Pages)
 
@@ -104,5 +112,5 @@ Les classes suivent la méthode BEM : `.bloc`, `.bloc__element`, `.bloc--modific
 
 ## Dépendances
 
-- three.js 0.147 depuis le CDN jsDelivr (pages avec de la 3D : index, projets, cinématique)
+- three.js 0.186.1 depuis le CDN jsDelivr, en modules ES via une importmap (pages avec de la 3D : index, projets, cinématique)
 - Polices Google Fonts : Bricolage Grotesque et Hanken Grotesk

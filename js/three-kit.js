@@ -2,26 +2,29 @@
    OUTILS 3D PARTAGÉS (nécessite three.js ; hand.js pour la démo de la main)
    Éclairage, modèles de démonstration, vignettes 3D, visuels d'attente.
    ===================================================================== */
+import { THREE, GLTFLoader, RoomEnvironment } from './three-load.js';
+import { buildHand, poseHand } from './hand.js';
+import { t } from './i18n.js';
+import { reduce } from './core.js';
 
-// Couleurs exprimées comme dans le CSS (sRGB) : three.js les convertit lui-même
-if(window.THREE && THREE.ColorManagement) THREE.ColorManagement.legacyMode = false;
-
-const GL_OK = (() => {
-  try{ const c = document.createElement('canvas'); return !!(window.THREE && (c.getContext('webgl2') || c.getContext('webgl'))); }
+export const GL_OK = (() => {
+  try{ const c = document.createElement('canvas'); return !!(THREE && (c.getContext('webgl2') || c.getContext('webgl'))); }
   catch(e){ return false; }
 })();
-const is3D = p => p.cat === '3D' && (p.glb || p.demo);
+export const is3D = p => p.cat === '3D' && (p.glb || p.demo);
 
-function addLights(scene){
-  scene.add(new THREE.HemisphereLight(0xffeef6, 0x3a1b45, .75));
-  const key = new THREE.DirectionalLight(0xfff0e0, 2); key.position.set(-3, 4, 4); scene.add(key);
-  const rim = new THREE.DirectionalLight(0xff9ac4, 1.4); rim.position.set(4, 2, -3); scene.add(rim);
+// Intensités × π : depuis three.js r155, l'éclairage est physique (même rendu qu'avant)
+export function addLights(scene){
+  const PI = Math.PI;
+  scene.add(new THREE.HemisphereLight(0xffeef6, 0x3a1b45, .75 * PI));
+  const key = new THREE.DirectionalLight(0xfff0e0, 2 * PI); key.position.set(-3, 4, 4); scene.add(key);
+  const rim = new THREE.DirectionalLight(0xff9ac4, 1.4 * PI); rim.position.set(4, 2, -3); scene.add(rim);
   return key;
 }
-const envFor = R => new THREE.PMREMGenerator(R).fromScene(new THREE.RoomEnvironment(), .04).texture;
+export const envFor = R => new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(), .04).texture;
 
 // Centre un objet dans un pivot, le pose au sol et le met à l'échelle
-function fitPivot(obj, size = 2.2){
+export function fitPivot(obj, size = 2.2){
   const pivot = new THREE.Group(); pivot.add(obj);
   const box = new THREE.Box3().setFromObject(obj), s = box.getSize(new THREE.Vector3());
   obj.scale.multiplyScalar(size / Math.max(s.x, s.y, s.z));
@@ -31,8 +34,8 @@ function fitPivot(obj, size = 2.2){
 }
 
 /* ---- Modèles générés dans le code (à remplacer par tes .glb) ---- */
-const std = (c, o = {}) => new THREE.MeshStandardMaterial({ color:c, roughness:.5, ...o });
-const DEMOS = {
+export const std = (c, o = {}) => new THREE.MeshStandardMaterial({ color:c, roughness:.5, ...o });
+export const DEMOS = {
   main(pose = 1){
     const h = buildHand({ forearm:.9 }); poseHand(h, pose); h.rotation.z = Math.PI;
     const g = new THREE.Group(); g.add(h); g.userData.hand = h; return g;
@@ -65,12 +68,12 @@ const DEMOS = {
 };
 
 /* ---- Vignettes 3D vivantes : un seul rendu WebGL, recopié dans chaque vignette ---- */
-const TH = { pivots:new Map(), targets:[], hover:null, paused:false, R:null };
+export const TH = { pivots:new Map(), targets:[], hover:null, paused:false, R:null };
 function initThumbs(){
   if(TH.R || !GL_OK) return;
   const dpr = Math.min(devicePixelRatio, 1.5), W = Math.round(640 * dpr), H = Math.round(480 * dpr);
   const R = new THREE.WebGLRenderer({ antialias:true, alpha:true, preserveDrawingBuffer:true }); R.setSize(W, H, false);
-  R.outputEncoding = THREE.sRGBEncoding; R.toneMapping = THREE.ACESFilmicToneMapping;
+  R.toneMapping = THREE.ACESFilmicToneMapping;
   const S = new THREE.Scene(); S.environment = envFor(R); addLights(S);
   const cam = new THREE.PerspectiveCamera(30, W / H, .1, 50); cam.position.set(2.9, 2.2, 4); cam.lookAt(0, 1.08, 0);
   Object.assign(TH, { R, S, cam, W, H });
@@ -94,15 +97,15 @@ function initThumbs(){
     requestAnimationFrame(loop);
   })(last);
 }
-function pivotFor(p){
+export function pivotFor(p){
   initThumbs();
   if(TH.pivots.has(p.id)) return;
   const e = { pivot:null }; TH.pivots.set(p.id, e);
   const put = o => { e.pivot = fitPivot(o); e.pivot.visible = false; TH.S.add(e.pivot); };
-  if(p.glb) new THREE.GLTFLoader().load(p.glb, g => put(g.scene));
+  if(p.glb) new GLTFLoader().load(p.glb, g => put(g.scene));
   else if(p.demo) put(DEMOS[p.demo](.8));
 }
-function target3D(get, { w = 640, h = 480 } = {}){
+export function target3D(get, { w = 640, h = 480 } = {}){
   initThumbs();
   const c = document.createElement('canvas'), dpr = Math.min(devicePixelRatio, 1.5);
   c.width = Math.round(w * dpr); c.height = Math.round(h * dpr); c.setAttribute('aria-hidden', 'true');
@@ -120,7 +123,7 @@ const ICONS = {
 };
 const ATTENTE = { Photo:'Photos à venir', 'Vidéo':'Vidéo à venir', Motion:'Animation à venir', '2D':'Image à venir', '3D':'Rendu à venir' };
 // compact : version réduite (icône seule) pour les petites vignettes du journal
-function placeholder(p, compact = false){
+export function placeholder(p, compact = false){
   // En <span> : ce visuel peut se trouver dans un <button>, qui n'accepte pas de <div>
   const d = document.createElement('span');
   d.className = 'placeholder' + (p.cat === 'Motion' ? ' placeholder--motion' : '') + (compact ? ' placeholder--compact' : '');
@@ -129,7 +132,7 @@ function placeholder(p, compact = false){
 const firstImg = p => p.img || (p.images && p.images[0]) || p.poster || '';
 
 // Le bon visuel pour un projet (dans un bloc .media) : 3D vivante, image ou visuel d'attente
-function mediaFor(p, o = {}){
+export function mediaFor(p, o = {}){
   if(is3D(p) && GL_OK){ pivotFor(p); const c = target3D(() => p.id, o); c.className = 'media__canvas'; return c; }
   const src = firstImg(p);
   if(src){

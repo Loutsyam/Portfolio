@@ -2,18 +2,20 @@
    NOYAU COMMUN À TOUTES LES PAGES
    HUD, sons, barre de commandes, raccourcis.
    ===================================================================== */
+import { PROJETS } from './contenu.js';
+import { LANG, t } from './i18n.js';
 
-const $ = id => document.getElementById(id);
-const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+export const $ = id => document.getElementById(id);
+export const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 // Échappe un texte avant de l'insérer dans du HTML (guillemets, chevrons...)
-const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' })[c]);
-const byId = Object.fromEntries(PROJETS.map(p => [p.id, p]));
+export const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' })[c]);
+export const byId = Object.fromEntries(PROJETS.map(p => [p.id, p]));
 // Cadre d'un projet : étiquette affichée sur les cartes et dans la fiche (vide = pas d'étiquette)
-const CADRE = { universitaire:t('Universitaire'), perso:t('Perso') };
-const PAGE = document.body.dataset.screen;            // menu, projets, profil...
+export const CADRE = { universitaire:t('Universitaire'), perso:t('Perso') };
+export const PAGE = document.body.dataset.screen;            // menu, projets, profil...
 
 // Les six écrans du menu, utilisés par le menu et par la barre d'exploration
-const MENU = [
+export const MENU = [
   { id:'projets',     href:'projets.html',     lb:t('Projets'),     ds:t('Mes réalisations') },
   { id:'profil',      href:'profil.html',      lb:t('Profil'),      ds:t('Qui je suis') },
   { id:'competences', href:'competences.html', lb:t('Compétences'), ds:t('Ce que je sais faire') },
@@ -23,27 +25,28 @@ const MENU = [
 ];
 
 /* ---- Stockage local sans risque ---- */
-const store = {
+export const store = {
   get(k, d){ try{ const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); }catch(e){ return d; } },
   set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
 };
 
 /* ---- Message court en bas de l'écran ---- */
 let toastTimer;
-function toast(msg){
+export function toast(msg){
   const t = $('toast'); if(!t) return;
   t.textContent = msg; t.classList.add('toast--visible');
   clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('toast--visible'), 2400);
 }
 
 /* ---- Sons d'interface et musique (activés par défaut) ---- */
-let soundOn = store.get('lsp-sound', true), actx = null;
+export let soundOn = store.get('lsp-sound', true);
+let actx = null;
 // Contexte audio partagé par les bips et la musique (créé au premier besoin)
-function audio(){
+export function audio(){
   try{ actx = actx || new (window.AudioContext || window.webkitAudioContext)(); }catch(e){}
   return actx;
 }
-function blip(type = 'move'){
+export function blip(type = 'move'){
   if(!soundOn) return;
   try{
     // Son encore bloqué par le navigateur : on n'empile pas des bips qui partiraient tous d'un coup
@@ -57,13 +60,17 @@ function blip(type = 'move'){
     o.connect(g).connect(actx.destination); o.start(t); o.stop(t + .4);
   }catch(e){}
 }
+// La musique (music.js) se déclare ici en se chargeant
+let music = null;
+export const setMusic = m => { music = m; };
+
 const soundBtn = $('soundBtn');
 soundBtn.setAttribute('aria-pressed', String(soundOn));
 soundBtn.onclick = () => {
   // Son actif mais encore bloqué par le navigateur : ce premier clic le lance au lieu de le couper
-  if(!(soundOn && typeof music !== 'undefined' && music.blocked)){ soundOn = !soundOn; store.set('lsp-sound', soundOn); }
+  if(!(soundOn && music?.blocked)){ soundOn = !soundOn; store.set('lsp-sound', soundOn); }
   soundBtn.setAttribute('aria-pressed', String(soundOn));
-  if(typeof music !== 'undefined') music.set(soundOn);
+  music?.set(soundOn);
   blip('ok'); toast(t(soundOn ? 'Son activé' : 'Son coupé'));
 };
 

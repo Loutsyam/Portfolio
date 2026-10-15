@@ -3,6 +3,12 @@
    3D : objet à faire tourner dans le cercle. 2D et photo : image ou galerie.
    Vidéo et motion : lecteur 16:9.
    ===================================================================== */
+import { $, reduce, esc, byId, CADRE, blip, toast } from './core.js';
+import { PROJETS, DISCIPLINES } from './contenu.js';
+import { t, tr } from './i18n.js';
+import { THREE, OrbitControls, GLTFLoader } from './three-load.js';
+import { GL_OK, is3D, TH, envFor, addLights, fitPivot, DEMOS, placeholder } from './three-kit.js';
+import { poseHand } from './hand.js';
 const pm = $('pm'), circle = $('circle'), circleImg = $('circleImg');
 let V = null, model = null, rotateOn = !reduce, wireOn = false, navList = PROJETS;
 $('btnRotate').setAttribute('aria-pressed', String(rotateOn));
@@ -12,7 +18,7 @@ function setMode(m){
   if(V) V.R.setAnimationLoop(m === '3d' && pm.open ? V.loop : null);
 }
 
-function openProject(p, list, fromHistory = false){
+export function openProject(p, list, fromHistory = false){
   navList = list && list.length ? list : PROJETS;
   const i = navList.indexOf(p), n = navList.length;
   $('flat').querySelector('video')?.pause();
@@ -85,15 +91,15 @@ pm.addEventListener('keydown', e => {
 /* ---- Visualiseur 3D du cercle ---- */
 function initV(){
   const R = new THREE.WebGLRenderer({ antialias:true, alpha:true }); R.domElement.className = 'viewer__canvas';
-  R.setPixelRatio(Math.min(devicePixelRatio, 2)); R.outputEncoding = THREE.sRGBEncoding; R.toneMapping = THREE.ACESFilmicToneMapping;
-  R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap; $('gl').appendChild(R.domElement);
+  R.setPixelRatio(Math.min(devicePixelRatio, 2)); R.toneMapping = THREE.ACESFilmicToneMapping;
+  R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFShadowMap; $('gl').appendChild(R.domElement);
   const S = new THREE.Scene(); S.environment = envFor(R);
   const key = addLights(S); key.castShadow = true; key.shadow.mapSize.set(1024, 1024);
   Object.assign(key.shadow.camera, { left:-3, right:3, top:3, bottom:-3 });
   const ground = new THREE.Mesh(new THREE.PlaneGeometry(20, 20), new THREE.ShadowMaterial({ opacity:.35 }));
   ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; S.add(ground);
   const cam = new THREE.PerspectiveCamera(32, 1, .05, 100);
-  const C = new THREE.OrbitControls(cam, R.domElement);
+  const C = new OrbitControls(cam, R.domElement);
   C.enableDamping = true; C.autoRotate = rotateOn; C.autoRotateSpeed = 1.5; C.maxPolarAngle = Math.PI * .55; C.minDistance = 1; C.maxDistance = 15;
   R.domElement.addEventListener('pointerdown', () => { circle.classList.add('viewer__circle--touched'); });
   const rs = () => { const s = circle.clientWidth; if(!s) return; R.setSize(s, s, false); cam.aspect = 1; cam.updateProjectionMatrix(); };
@@ -114,7 +120,7 @@ function frame3D(){
 function load3D(p){
   if(!GL_OK){ toast(t('La 3D n’est pas disponible sur ce navigateur')); return; }
   if(!V) initV();
-  if(p.glb) return new THREE.GLTFLoader().load(p.glb, g => setModel(g.scene), undefined, () => toast(t('Le modèle n’a pas pu être chargé')));
+  if(p.glb) return new GLTFLoader().load(p.glb, g => setModel(g.scene), undefined, () => toast(t('Le modèle n’a pas pu être chargé')));
   const obj = DEMOS[p.demo](+$('poseRange').value / 100); setModel(obj);
   if(p.demo === 'main'){ pm.dataset.hand = '1'; V.hand = obj.userData.hand; }
 }
@@ -126,3 +132,6 @@ $('btnWire').onclick = e => {
 };
 $('btnReset').onclick = () => model && frame3D();
 $('btnFull').onclick = () => document.fullscreenElement ? document.exitFullscreen() : circle.requestFullscreen?.();
+
+// Fiche ouverte par l'adresse (projets.html?projet=…) : la fermer laisse sur la grille
+export function openFromUrl(p, list){ openProject(p, list, true); pushed = false; }

@@ -4,7 +4,8 @@
    navigateur (Web Audio) : harpe en vedette, cordes, violoncelles, flûte.
    Elle suit le bouton son du HUD et reprend au même endroit d'une page à l'autre.
    ===================================================================== */
-const music = (function(){
+import { audio, soundOn, setMusic } from './core.js';
+setMusic((function(){
   const BPM = 72, BEAT = 60 / BPM, BAR = BEAT * 4, BARS = 16, LOOP = BAR * BARS;
   const VOLUME = .5;
   const mtof = m => 440 * Math.pow(2, (m - 69) / 12);
@@ -201,4 +202,4 @@ const music = (function(){
     get blocked(){ return blocked; },
     set: on => on ? (blocked ? wake() : start()) : stop()
   };
-})();
+})());

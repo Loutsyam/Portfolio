@@ -1,6 +1,7 @@
 /* Main 3D procédurale (poignet, paume, 4 doigts à 3 phalanges, pouce),
    utilisée par le modèle de démonstration du projet « Main, étude ». */
-function buildHand(opts={}){
+import { THREE } from './three-load.js';
+export function buildHand(opts={}){
   const skin=new THREE.MeshPhysicalMaterial({color:opts.skin||0xC98A6C,roughness:.55,clearcoat:.08,clearcoatRoughness:.7,envMapIntensity:.45});
   const nailMat=new THREE.MeshPhysicalMaterial({color:0xD9A095,roughness:.35,clearcoat:.4,envMapIntensity:.5});
   const tipMat=new THREE.MeshStandardMaterial({color:0xC96A5E,roughness:.6});
@@ -67,7 +68,7 @@ function buildHand(opts={}){
 
 const lerp=(a,b,t)=>a+(b-a)*t;
 /* t=0 : main détendue qui « tombe » ; t=1 : index pointé vers le bas */
-function poseHand(hand,t){
+export function poseHand(hand,t){
   const F=hand.userData.fingers;
   const relaxed=[.28,.32,.22], fist=[1.5,1.7,1.15];
   F.index.forEach((j,i)=>j.rotation.x=lerp(relaxed[i],[.04,.05,.03][i],t));

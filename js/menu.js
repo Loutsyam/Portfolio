@@ -2,6 +2,12 @@
    PAGE D'ACCUEIL : écran titre (l'arche) + menu principal
    Le personnage (autoportrait 3D) se présente à droite du menu.
    ===================================================================== */
+import { $, reduce, blip, MENU } from './core.js';
+import './music.js';
+import { PROJETS, PROFIL } from './contenu.js';
+import { tr } from './i18n.js';
+import { THREE, GLTFLoader } from './three-load.js';
+import { GL_OK, envFor, addLights, fitPivot, std } from './three-kit.js';
 
 /* ---- Écran titre : on passe l'arche, une fois par visite ---- */
 (function(){
@@ -77,7 +83,7 @@ if(!GL_OK) $('avatarStage').hidden = true;
 else (function(){
   const canvas = $('avatarCanvas');
   const R = new THREE.WebGLRenderer({ canvas, antialias:true, alpha:true });
-  R.setPixelRatio(Math.min(devicePixelRatio, 2)); R.outputEncoding = THREE.sRGBEncoding; R.toneMapping = THREE.ACESFilmicToneMapping;
+  R.setPixelRatio(Math.min(devicePixelRatio, 2)); R.toneMapping = THREE.ACESFilmicToneMapping;
   const S = new THREE.Scene(); S.environment = envFor(R); addLights(S);
   // Plan rapproché : la tête en haut du cadre, le corps coupé vers la taille
   const cam = new THREE.PerspectiveCamera(28, 1, .1, 60); cam.position.set(0, 2.1, 5.8); cam.lookAt(0, 1.85, 0);
@@ -91,7 +97,7 @@ else (function(){
     return g;
   }
   put(silhouette());
-  if(PROFIL.avatar) new THREE.GLTFLoader().load(PROFIL.avatar, g => put(g.scene), undefined, () => { $('plateNote').hidden = false; });
+  if(PROFIL.avatar) new GLTFLoader().load(PROFIL.avatar, g => put(g.scene), undefined, () => { $('plateNote').hidden = false; });
 
   // Glisser pour faire tourner ; une fois lâché, le personnage revient face à toi
   let drag = null, user = 0;

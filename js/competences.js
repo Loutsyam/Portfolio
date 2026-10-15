@@ -1,6 +1,10 @@
 /* =====================================================================
    PAGE COMPÉTENCES : CV au centre, compétences techniques et langues autour
    ===================================================================== */
+import { $, esc } from './core.js';
+import './music.js';
+import { PROJETS, COMPETENCES, CV, LANGUES } from './contenu.js';
+import { t, tr } from './i18n.js';
 
 /* Compétences techniques : un bloc par logiciel, avec un lien vers les projets de sa discipline */
 $('techList').innerHTML = COMPETENCES.map(c => {
@@ -14,8 +18,7 @@ $('techList').innerHTML = COMPETENCES.map(c => {
 
 /* CV : aperçu cliquable et boutons, ou un emplacement vide tant qu'il n'est pas ajouté.
    fichierEn / apercuEn : un CV en anglais, montré quand le site est en anglais */
-const cv = typeof CV === 'undefined' ? {} : CV;
-const cvFichier = tr(cv, 'fichier'), cvApercu = cvFichier === cv.fichierEn ? tr(cv, 'apercu') : cv.apercu;
+const cvFichier = tr(CV, 'fichier'), cvApercu = cvFichier === CV.fichierEn ? tr(CV, 'apercu') : CV.apercu;
 if(cvFichier){
   const sheet = cvApercu
     ? `<img class="cv__img" src="${esc(cvApercu)}" alt="${t('Aperçu du CV de Loutsyam Sanchez-Perrault')}">`
@@ -30,8 +33,7 @@ if(cvFichier){
 }
 
 /* Langues : niveau en toutes lettres et jauge de 5 points */
-const langues = typeof LANGUES === 'undefined' ? [] : LANGUES;
-$('langList').innerHTML = langues.map(l => {
+$('langList').innerHTML = LANGUES.map(l => {
   const pts = Math.max(0, Math.min(5, Math.round(+l.points || 0)));
   return `<li class="langs__item">
     <span class="langs__name">${esc(tr(l, 'nom'))}</span>
