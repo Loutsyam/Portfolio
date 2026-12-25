@@ -102,7 +102,7 @@ const COMPETENCES = [
 
 // Ton CV, au centre de la page Compétences : fichier = le .pdf, apercu = une image de la première page
 // (fichierEn / apercuEn : un CV en anglais, montré quand le site est en anglais)
-const CV = { fichier:'assets/doc/cv-loutsyam-2-1-2.pdf', apercu:'assets/img/capture-d-ecran-2026-10-03-135418.png' };
+const CV = { fichier:'assets/doc/cv-loutsyam.pdf', apercu:'assets/img/cv-apercu.webp' };
 
 // Langues : niveau en toutes lettres, points de 1 à 5 pour la jauge
 const LANGUES = [
