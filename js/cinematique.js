@@ -3,7 +3,7 @@
    ===================================================================== */
 import { $, byId } from './core.js';
 import './music.js';
-import { PROJETS, SHOWREEL } from './contenu.js';
+import { PROJETS, SHOWREEL, DISCIPLINES } from './contenu.js';
 import { t } from './i18n.js';
 import { GL_OK, is3D, pivotFor, target3D } from './three-kit.js';
 (function(){
@@ -25,6 +25,6 @@ import { GL_OK, is3D, pivotFor, target3D } from './three-kit.js';
     c.className = 'reel__media'; f.appendChild(c);
   }
   const o = document.createElement('div'); o.className = 'reel__overlay';
-  o.innerHTML = `<span class="reel__pill">${t('Cinématique en préparation')}</span><span class="reel__count">${PROJETS.length} ${t('projets')} · 5 disciplines</span>`;
+  o.innerHTML = `<span class="reel__pill">${t('Cinématique en préparation')}</span><span class="reel__count">${PROJETS.length} ${t('projets')} · ${Object.keys(DISCIPLINES).length} disciplines</span>`;
   f.appendChild(o);
 })();

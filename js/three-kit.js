@@ -118,10 +118,11 @@ const ICONS = {
   Photo:'<svg class="placeholder__icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="13" width="38" height="27" rx="5"/><path d="M17 13l3-5h8l3 5"/><circle cx="24" cy="26" r="7.5"/></svg>',
   'Vidéo':'<svg class="placeholder__icon" viewBox="0 0 48 48" fill="currentColor"><path d="M17 12v24l20-12z"/></svg>',
   Motion:'<svg class="placeholder__icon" viewBox="0 0 240 120"><circle class="placeholder__shape placeholder__shape--a" cx="60" cy="70" r="22" fill="currentColor"/><rect class="placeholder__shape placeholder__shape--b" x="108" y="38" width="44" height="44" rx="6" fill="none" stroke="currentColor" stroke-width="6"/><circle class="placeholder__shape placeholder__shape--c" cx="200" cy="60" r="10" fill="#FFE36E"/></svg>',
+  Jeu:'<svg class="placeholder__icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="14" width="40" height="22" rx="11"/><path d="M15 20v10M10 25h10"/><circle cx="33" cy="25" r="3"/></svg>',
   '2D':'<svg class="placeholder__icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"><path d="M34 8l6 6-22 22-8 2 2-8z"/></svg>',
   '3D':'<svg class="placeholder__icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"><path d="M24 6l16 9v18l-16 9-16-9V15z"/><path d="M8 15l16 9 16-9M24 24v18"/></svg>'
 };
-const ATTENTE = { Photo:'Photos à venir', 'Vidéo':'Vidéo à venir', Motion:'Animation à venir', '2D':'Image à venir', '3D':'Rendu à venir' };
+const ATTENTE = { Photo:'Photos à venir', 'Vidéo':'Vidéo à venir', Motion:'Animation à venir', Jeu:'Images à venir', '2D':'Image à venir', '3D':'Rendu à venir' };
 // compact : version réduite (icône seule) pour les petites vignettes du journal
 export function placeholder(p, compact = false){
   // En <span> : ce visuel peut se trouver dans un <button>, qui n'accepte pas de <div>

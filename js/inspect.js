@@ -51,9 +51,10 @@ export function openProject(p, list, fromHistory = false){
 
 function fillFlat(p){
   const f = $('flat'), g = $('gallery'); f.replaceChildren(); g.replaceChildren();
-  const vid = p.cat === 'Vidéo' || p.cat === 'Motion'; f.classList.toggle('flat--wide', vid); f.classList.remove('flat--animated');
+  const vid = p.cat === 'Vidéo' || p.cat === 'Motion'; f.classList.toggle('flat--wide', vid); f.classList.remove('flat--animated', 'flat--tall');
   if(vid && p.video){
     const v = document.createElement('video'); v.className = 'flat__media flat__media--video'; v.src = p.video; v.controls = true; v.playsInline = true;
+    v.onloadedmetadata = () => f.classList.toggle('flat--tall', v.videoHeight > v.videoWidth);   // vidéo verticale : cadre 9:16
     if(p.poster) v.poster = p.poster; f.appendChild(v); return;
   }
   const imgs = p.images && p.images.length ? p.images : (p.img ? [p.img] : []);

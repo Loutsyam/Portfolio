@@ -1,13 +1,11 @@
 /* =====================================================================
    PAGE D'ACCUEIL : écran titre (l'arche) + menu principal
-   Le personnage (autoportrait 3D) se présente à droite du menu.
+   À droite du menu : des œuvres tirées au hasard, en parallaxe.
    ===================================================================== */
 import { $, reduce, blip, MENU } from './core.js';
 import './music.js';
-import { PROJETS, PROFIL } from './contenu.js';
+import { PROJETS } from './contenu.js';
 import { tr } from './i18n.js';
-import { THREE, GLTFLoader } from './three-load.js';
-import { GL_OK, envFor, addLights, fitPivot, std } from './three-kit.js';
 
 /* ---- Écran titre : on passe l'arche, une fois par visite ---- */
 (function(){
@@ -51,7 +49,7 @@ MENU.forEach((m, i) => {
   a.innerHTML = `${MARK}<span class="menu__label">${m.lb}</span><span class="menu__desc">${m.ds}</span>`;
   a.onmouseenter = () => select(i);
   a.onfocus = () => select(i, false);
-  a.onclick = e => {                       // le personnage saute avant de changer de page
+  a.onclick = e => {                       // les œuvres sautent avant de changer de page
     e.preventDefault(); blip('ok'); poke();
     setTimeout(() => location.href = m.href, reduce ? 0 : 220);
   };
@@ -72,57 +70,70 @@ addEventListener('keydown', e => {
 });
 if(!document.getElementById('intro')) items[0].focus({ preventScroll:true });
 
-/* ---- Présentation du personnage, façon écran d'accueil de jeu ----
-   Le modèle vient de PROFIL.avatar (.glb), cadré en plan rapproché.
-   Sans modèle, une silhouette l'attend. */
-$('plateName').textContent = PROFIL.pseudo;
-$('plateClass').textContent = tr(PROFIL, 'classe');
-$('plateCount').textContent = PROJETS.length;
-$('plateNote').hidden = !!PROFIL.avatar;
-if(!GL_OK) $('avatarStage').hidden = true;
-else (function(){
-  const canvas = $('avatarCanvas');
-  const R = new THREE.WebGLRenderer({ canvas, antialias:true, alpha:true });
-  R.setPixelRatio(Math.min(devicePixelRatio, 2)); R.toneMapping = THREE.ACESFilmicToneMapping;
-  const S = new THREE.Scene(); S.environment = envFor(R); addLights(S);
-  // Plan rapproché : la tête en haut du cadre, le corps coupé vers la taille
-  const cam = new THREE.PerspectiveCamera(28, 1, .1, 60); cam.position.set(0, 2.1, 5.8); cam.lookAt(0, 1.85, 0);
+/* ---- Œuvres au hasard, en parallaxe ----
+   À chaque chargement, on tire des projets qui ont une image (sans doublon).
+   Chaque œuvre a une profondeur : plus elle est proche, plus elle bouge avec la souris.
+   Les emplacements (.artwork--1, le plus grand, à .artwork--6) sont réglés dans style.css. */
+$('projectCount').textContent = PROJETS.length;
+(function(){
+  const HORS_ACCUEIL = ['autoportrait'];                    // id des projets à ne jamais montrer ici
+  const MAX_PAR_DISCIPLINE = 3;                             // pour garder un tirage varié
+  const PROFONDEUR = [1, .7, .6, .8, .5, .3];               // par emplacement, de 0 (loin) à 1 (tout près)
+  const AMPLITUDE = 46;                                     // déplacement maximal, en pixels
 
-  const turn = new THREE.Group(); S.add(turn);
-  const put = obj => { turn.clear(); turn.add(fitPivot(obj, 3)); };
-  function silhouette(){
-    const g = new THREE.Group(), m = std(0x6B3FA0, { roughness:.35, emissive:0x2A1230 });
-    const body = new THREE.Mesh(new THREE.CapsuleGeometry(.3, 1, 8, 24), m); body.position.y = .8; g.add(body);
-    const head = new THREE.Mesh(new THREE.SphereGeometry(.25, 32, 24), m); head.position.y = 1.72; g.add(head);
-    return g;
-  }
-  put(silhouette());
-  if(PROFIL.avatar) new GLTFLoader().load(PROFIL.avatar, g => put(g.scene), undefined, () => { $('plateNote').hidden = false; });
+  const stage = $('gallery'), menu = stage.parentElement;
+  const nb = matchMedia('(max-width: 860px)').matches ? 3 : 6;
+  const visuel = p => p.img || (p.images && p.images[0]) || p.poster || '';
 
-  // Glisser pour faire tourner ; une fois lâché, le personnage revient face à toi
-  let drag = null, user = 0;
-  canvas.addEventListener('pointerdown', e => { drag = e.clientX; canvas.setPointerCapture(e.pointerId); });
-  canvas.addEventListener('pointermove', e => { if(drag === null) return; user += (e.clientX - drag) * .012; drag = e.clientX; });
-  canvas.addEventListener('pointerup', () => { drag = null; });
-  let hopT = -9999;
-  poke = () => { hopT = performance.now(); };                // petit saut quand on choisit une option
+  // Mélange de Fisher-Yates, puis on garde les premiers sans dépasser le quota par discipline
+  const pool = PROJETS.filter(p => visuel(p) && !HORS_ACCUEIL.includes(p.id));
+  for(let i = pool.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; }
+  const parCat = {};
+  const tirage = pool.filter(p => (parCat[p.cat] = (parCat[p.cat] || 0) + 1) <= MAX_PAR_DISCIPLINE).slice(0, nb);
 
-  const size = () => { const w = canvas.clientWidth, h = canvas.clientHeight; if(!w) return; R.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); };
-  new ResizeObserver(size).observe(canvas); size();
+  const libres = tirage.map((_, i) => i), cartes = [];
+  tirage.forEach(p => {
+    const img = new Image(); img.alt = ''; img.className = 'artwork__img'; img.draggable = false;
+    img.onload = () => {
+      // Les petites images prennent les petits emplacements, pour rester nettes
+      const petite = Math.min(img.naturalWidth, img.naturalHeight) < 400;
+      const k = petite ? libres.pop() : libres.shift();
+      const ratio = p.rond ? 1 : Math.min(1.6, Math.max(.65, img.naturalWidth / img.naturalHeight || 1));
+      const a = document.createElement('a');
+      a.className = `artwork artwork--${k + 1}` + (p.rond ? ' artwork--round' : '');
+      a.href = 'projets.html?projet=' + encodeURIComponent(p.id);
+      a.draggable = false;
+      a.style.setProperty('--rx', Math.sqrt(ratio)); a.style.setProperty('--tilt', (Math.random() * 10 - 5).toFixed(1) + 'deg');
+      const cadre = document.createElement('span'); cadre.className = 'artwork__frame'; cadre.appendChild(img);
+      const titre = document.createElement('span'); titre.className = 'artwork__title'; titre.textContent = tr(p, 'titre');
+      a.append(cadre, titre); a.onclick = () => blip('ok');
+      stage.appendChild(a);
+      cartes.push({ el:a, z:PROFONDEUR[k], phase:Math.random() * 6.28 });
+    };
+    img.src = visuel(p);
+  });
 
-  let running = false; const t0 = performance.now();
-  function frame(now){
-    const t = (now - t0) / 1000;
-    if(drag === null) user *= .94;
-    // Pose de repos : léger trois-quarts, balancement et respiration
-    turn.rotation.y = -.35 + user + (reduce ? 0 : Math.sin(t * .6) * .12);
-    turn.scale.y = 1 + (reduce ? 0 : Math.sin(t * 1.8) * .006);
-    const k = Math.min(1, (now - hopT) / 320); turn.position.y = Math.sin(k * Math.PI) * .2;
-    R.render(S, cam);
-    if(running) requestAnimationFrame(frame);
-  }
-  new IntersectionObserver(([en]) => {
-    const was = running; running = en.isIntersecting;
-    if(running && !was) requestAnimationFrame(frame);
-  }).observe(canvas);
+  if(reduce) return;                                        // animations refusées : les œuvres restent fixes
+
+  // Cible = position de la souris (-1 à 1) ; la position suit en douceur
+  let cx = 0, cy = 0, x = 0, y = 0, hop = -9999;
+  menu.addEventListener('pointermove', e => { cx = e.clientX / innerWidth * 2 - 1; cy = e.clientY / innerHeight * 2 - 1; });
+  document.documentElement.addEventListener('pointerleave', () => { cx = cy = 0; });
+  poke = () => { hop = performance.now(); };                // petit saut quand on choisit une option
+
+  const collines = menu.querySelector('.menu__hills'), etoiles = menu.querySelector('.menu__sparkles');
+  let avant = performance.now();
+  (function frame(now){
+    const suivi = 1 - Math.exp(-Math.max(0, now - avant) / 160); avant = now;
+    x += (cx - x) * suivi; y += (cy - y) * suivi;
+    const saut = Math.sin(Math.min(1, Math.max(0, now - hop) / 320) * Math.PI) * 18;
+    cartes.forEach(c => {
+      const flotte = Math.sin(now / 1700 + c.phase) * 7 * c.z;
+      c.el.style.transform = `translate(-50%, -50%) translate3d(${(-x * AMPLITUDE * c.z).toFixed(2)}px, ${(-y * AMPLITUDE * .7 * c.z + flotte - saut * c.z).toFixed(2)}px, 0)`;
+    });
+    // Le décor, plus loin, bouge à peine
+    collines.style.transform = `translate3d(${(-x * 9).toFixed(2)}px, 0, 0)`;
+    etoiles.style.transform = `translate3d(${(-x * 4).toFixed(2)}px, ${(-y * 3).toFixed(2)}px, 0)`;
+    requestAnimationFrame(frame);
+  })(avant);
 })();

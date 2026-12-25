@@ -60,6 +60,7 @@ const EN = {
 
   /* Disciplines et cadre des projets */
   'Illustration 2D':'2D illustration',
+  'Jeu vidéo':'Video game',
   'Photographie':'Photography',
   'Vidéo':'Video',
   'Tout':'All',
@@ -74,11 +75,10 @@ const EN = {
   'Arche en pierre ouvrant sur un ciel de coucher de soleil, une lune, une tour et un chemin':'Stone arch opening onto a sunset sky, a moon, a tower and a path',
   'Portfolio · 3D, 2D, photo, vidéo, motion':'Portfolio · 3D, 2D, photo, video, motion',
   'Appuie pour commencer':'Press to start',
-  'Autoportrait 3D : glisse pour le faire tourner':'3D self-portrait: drag to rotate',
+  'Quelques œuvres au hasard':'A few random artworks',
   'projets ·':'projects ·',
-  'Autoportrait 3D à venir':'3D self-portrait coming soon',
   'Créateur multimédia · 3D, 2D, photo, vidéo, motion':'Multimedia creator · 3D, 2D, photo, video, motion',
-  'Glisse sur le personnage pour le faire tourner':'Drag the character to rotate it',
+  'clique sur une œuvre pour l’ouvrir':'click an artwork to open it',
 
   /* Projets */
   'Tous mes projets, des plus récents aux plus anciens':'All my projects, newest first',
@@ -110,6 +110,7 @@ const EN = {
   'Vidéo à venir':'Video coming soon',
   'Animation à venir':'Animation coming soon',
   'Image à venir':'Image coming soon',
+  'Images à venir':'Images coming soon',
   'Rendu à venir':'Render coming soon',
 
   /* Profil */

@@ -1,6 +1,6 @@
 # Portfolio de Loutsyam Sanchez-Perrault
 
-Portfolio façon interface de jeu vidéo : écran titre (l'arche), menu principal avec ton autoportrait 3D présenté comme un personnage, et six écrans.
+Portfolio façon interface de jeu vidéo : écran titre (l'arche), menu principal avec des œuvres tirées au hasard en parallaxe, et six écrans.
 
 ## Structure
 
@@ -24,7 +24,7 @@ js/music.js         Musique de fond originale (harpe et orchestre), jouée en di
 js/hand.js          Main 3D procédurale (modèle de démo du projet « Main, étude »)
 js/three-load.js    Chargement de three.js (le site reste utilisable sans 3D si le CDN ne répond pas)
 js/three-kit.js     Outils 3D partagés : lumières, modèles de démo, vignettes 3D
-js/menu.js          Écran titre + menu + présentation du personnage (index.html)
+js/menu.js          Écran titre + menu + œuvres au hasard en parallaxe (index.html)
 js/projets.js       Page Projets
 js/inspect.js       Fenêtre d'inspection d'un projet (3D, images, vidéo)
 js/profil.js, competences.js, cinematique.js, influences.js, contact.js
@@ -36,7 +36,7 @@ assets/logo.svg     Ton logo (maki sur la spirale)
 assets/arche.svg    Ton arche (version d'origine ; une copie est intégrée dans index.html pour animer les étoiles)
 assets/img/         Images des projets, des influences et ta photo
 assets/video/       Vidéos des projets (.mp4, compressées pour le web)
-assets/3d/          Modèles 3D (.glb) des projets et ton autoportrait
+assets/3d/          Modèles 3D (.glb) des projets
 ```
 
 ## Lancer le site en local
@@ -93,7 +93,7 @@ Tout se passe dans `js/data.js`, dans la liste `PROJETS` :
   - `glb: 'assets/3d/mon-modele.glb'` pour un modèle 3D à faire tourner (exporte depuis Blender en glTF binaire)
 
 Pour ton showreel : `SHOWREEL.video` dans le même fichier.
-Pour ton autoportrait 3D du menu : `PROFIL.avatar` (un `.glb`).
+Pour les œuvres de l’accueil : tout projet avec une image peut être tiré au sort ; pour en écarter un, ajoute son `id` à `HORS_ACCUEIL` dans `js/menu.js`.
 Pour ton CV : `CV.fichier` (le `.pdf`, dans `assets/doc`) et `CV.apercu` (une image de la première page).
 Pour tes langues : la liste `LANGUES` (niveau en toutes lettres et `points` de 1 à 5).
 
@@ -112,5 +112,5 @@ Les classes suivent la méthode BEM : `.bloc`, `.bloc__element`, `.bloc--modific
 
 ## Dépendances
 
-- three.js 0.186.1 depuis le CDN jsDelivr, en modules ES via une importmap (pages avec de la 3D : index, projets, cinématique)
+- three.js 0.186.1 depuis le CDN jsDelivr, en modules ES via une importmap (pages avec de la 3D : projets, cinématique)
 - Polices Google Fonts : Bricolage Grotesque et Hanken Grotesk
