@@ -24,6 +24,13 @@ jobs:
       url: ${{ steps.deploiement.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      # Numéro de version ajouté aux fichiers CSS et JS (style.css?v=abc123) : après une mise à jour,
+      # le navigateur charge toujours les nouveaux fichiers au lieu de ceux gardés en mémoire
+      - name: Versionner le CSS et le JS
+        run: |
+          V="${GITHUB_SHA::8}"
+          sed -i -E "s#(src|href)=\"((js|css)/[^\"?]+\.(js|css))\"#\1=\"\2?v=$V\"#g" *.html
+          sed -i -E "s#(from|import) *'(\./[^'?]+\.js)'#\1 '\2?v=$V'#g" js/*.js
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
