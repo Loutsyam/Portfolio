@@ -1379,6 +1379,59 @@ a.cv__sheet:hover {
   color: var(--muted);
 }
 
+.collection__note {
+  display: block;
+  font-weight: 500;
+  font-size: 0.8rem;
+  color: var(--dim);
+}
+.collection__link {
+  color: inherit;
+  text-decoration: none;
+}
+.collection__link .collection__img {
+  transition: transform 0.35s;
+}
+.collection__link:hover .collection__img {
+  transform: scale(1.05);
+}
+.collection__link:hover .collection__caption {
+  color: var(--gold);
+}
+.collection__type {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+  padding: 0.9rem 0.8rem;
+  box-sizing: border-box;
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 1.45rem;
+  line-height: 1;
+  overflow-wrap: anywhere;
+  color: var(--ink);
+  background: linear-gradient(160deg, var(--violet), var(--panel));
+}
+.collection__type--1 {
+  background: linear-gradient(160deg, var(--pink), var(--panel));
+}
+.collection__type--2 {
+  color: #2a1230;
+  background: linear-gradient(160deg, var(--gold), var(--orange));
+}
+.collection__type--3 {
+  background: linear-gradient(160deg, var(--violet2), var(--bg));
+}
+.influences + .influences {
+  margin-top: 2.4rem;
+}
+.influences__title {
+  margin: 0 0 1rem;
+  font-family: var(--display);
+  font-size: 1.5rem;
+}
+
 /* ---------- Multijoueur : contact ---------- */
 .contact {
   display: grid;

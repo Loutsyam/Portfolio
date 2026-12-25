@@ -132,8 +132,22 @@ const LANGUES = [
   { nom:'Anglais', niveau:'B1+', points:3, nomEn:'English' }
 ];
 
-// Influences : laisse img vide pour un emplacement « à débloquer »
+// Influences : groupe = 'design' (artistes et marques), 'mouvement' (styles) ou rien (jeux, films et séries)
+//   note = petite ligne sous le titre ; projet = id du projet ouvert au clic
+//   Sans image, une vignette avec le titre s'affiche ; sans titre ni image, l'emplacement est « à débloquer »
 const INFLUENCES = [
+  { titre:'Paris Volley', groupe:'design', note:'Affiches de jour de match', img:'assets/img/limoges-abc/1-next-match.webp', projet:'limoges-abc', noteEn:'Game day posters' },
+  { titre:'Paula Scher', groupe:'design', note:'Typographie géante', img:'assets/img/affiches/michael-jordan.webp', projet:'affiches-sport', noteEn:'Giant typography' },
+  { titre:'NFS Unbound', groupe:'design', note:'Effets graffiti', noteEn:'Graffiti effects' },
+  { titre:'Caspar David Friedrich', groupe:'design', note:'Le voyageur de dos', img:'assets/img/arche-parcours.svg', projet:'autoportrait', noteEn:'The figure seen from behind' },
+  { titre:'John Gall', groupe:'design', note:'Collage', img:'assets/img/peinture-numeriquesae103.png', projet:'competences-soft-skills', noteEn:'Collage' },
+  { titre:'Mike Karolos', groupe:'design', note:'Aplats et contours noirs', img:'assets/img/calme.jpg', projet:'competences-hard-skills', noteEn:'Flat colors, black outlines' },
+  { titre:'Rosa Menkman', groupe:'design', note:'Glitch art', noteEn:'Glitch art' },
+  { titre:'Post-modernisme', groupe:'mouvement', note:'Affiches sport', img:'assets/img/affiches/allen-iverson.webp', projet:'affiches-sport', titreEn:'Postmodernism', noteEn:'Sport posters' },
+  { titre:'Street art', groupe:'mouvement', note:'Affiche Skate or Die', img:'assets/img/affiches/skate-or-die.webp', projet:'affiches-sport', noteEn:'Skate or Die poster' },
+  { titre:'Flat design', groupe:'mouvement', note:'Popsicle', img:'assets/img/popsicle/popsicle.webp', projet:'popsicle', noteEn:'Popsicle' },
+  { titre:'Manga', groupe:'mouvement', note:'Fan art', img:'assets/img/sanji.jpg', projet:'sanji', noteEn:'Fan art' },
+  { titre:'3D cartoon', groupe:'mouvement', note:'Dinosaure mignon', img:'assets/img/capture-d-ecran-2026-10-04-170448.png', projet:'dinosaure-mignon', titreEn:'Cartoon 3D', noteEn:'Cute dinosaur' },
   { titre:'Red Dead Redemption 2', img:'assets/img/hpl5mtwqgovf9vjqlfui6sdb5jl4obsq.avif' },
   { titre:'Chat Potté', img:'assets/img/chat-potte.jpg', titreEn:'Puss in Boots' },
   { titre:'Arcane', img:'assets/img/arcane.jpg' },
@@ -143,5 +157,9 @@ const INFLUENCES = [
   { titre:"Baldur's gate 3", img:'assets/img/apps-11593-13550459053619040-9c555c73-a698-4992-b0f3-c5084cf18b5e.jpg' },
   { titre:'Kung Fu Panda', img:'assets/img/18944269-2.jpg' },
   { titre:'Arthur et les Minimoys', img:'assets/img/arthuir-et-les-minimoys.jpg', titreEn:'Arthur and the Invisibles' },
-  { titre:'Ready Player One', img:'assets/img/ready-player-one.jpg' }
+  { titre:'Ready Player One', img:'assets/img/ready-player-one.jpg' },
+  { titre:'Dark Souls', img:'' },
+  { titre:'Le Seigneur des Anneaux', img:'', titreEn:'The Lord of the Rings' },
+  { titre:'JoJo’s Bizarre Adventure', img:'' },
+  { titre:'Zelda', img:'' }
 ];

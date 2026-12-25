@@ -144,6 +144,9 @@ const EN = {
   /* Influences */
   'Les univers qui m’ont construit':'The worlds that shaped me',
   'À débloquer':'Locked',
+  'Design et art':'Design and art',
+  'Mouvements et styles':'Movements and styles',
+  'Jeux, films et séries':'Games, films and series',
 
   /* Multijoueur */
   'Une idée, un stage, une collab ? On lance la partie':'An idea, an internship, a collab? Let’s start the game',
