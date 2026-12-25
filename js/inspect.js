@@ -28,6 +28,7 @@ export function openProject(p, list, fromHistory = false){
   $('pmCrumb').textContent = tr(p, 'titre');
   $('pmTitle').textContent = tr(p, 'titre'); $('pmKind').textContent = t(DISCIPLINES[p.cat]); $('pmYear').textContent = p.annee;
   $('pmTools').textContent = p.outils; $('pmTags').textContent = tr(p, 'tags'); $('pmDesc').textContent = tr(p, 'desc');
+  $('pmLien').hidden = !p.lien; if(p.lien) $('pmLien').href = p.lien;          // site en ligne
   const pp = navList[(i - 1 + n) % n], np = navList[(i + 1) % n];
   $('pmPrevT').textContent = tr(pp, 'titre'); $('pmNextT').textContent = tr(np, 'titre');
   $('pmPrev').onclick = () => { blip('move'); openProject(pp, navList); };

@@ -61,6 +61,7 @@ const EN = {
   /* Disciplines et cadre des projets */
   'Illustration 2D':'2D illustration',
   'Jeu vidéo':'Video game',
+  'Voir le site':'Visit the website',
   'Photographie':'Photography',
   'Vidéo':'Video',
   'Tout':'All',

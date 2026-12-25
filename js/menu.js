@@ -76,7 +76,7 @@ if(!document.getElementById('intro')) items[0].focus({ preventScroll:true });
    Les emplacements (.artwork--1, le plus grand, à .artwork--6) sont réglés dans style.css. */
 $('projectCount').textContent = PROJETS.length;
 (function(){
-  const HORS_ACCUEIL = ['autoportrait'];                    // id des projets à ne jamais montrer ici
+  const HORS_ACCUEIL = ['autoportrait', 'herbier-des-fees', 'motif-bague', 'maillot', 'streaming-films'];                    // id des projets à ne jamais montrer ici
   const MAX_PAR_DISCIPLINE = 3;                             // pour garder un tirage varié
   const PROFONDEUR = [1, .7, .6, .8, .5, .3];               // par emplacement, de 0 (loin) à 1 (tout près)
   const AMPLITUDE = 46;                                     // déplacement maximal, en pixels

@@ -1593,6 +1593,19 @@ a.cv__sheet:hover {
   margin: 0 0 1.3rem;
   color: #efe3ee;
 }
+.inspect__lien {
+  margin: 0 0 1.3rem;
+  background: var(--gold);
+  color: #2a1230;
+  border-color: var(--gold);
+}
+.inspect__lien:hover {
+  color: #2a1230;
+  filter: brightness(1.08);
+}
+.inspect__lien[hidden] {
+  display: none;
+}
 .inspect__tools {
   display: flex;
   flex-wrap: wrap;
